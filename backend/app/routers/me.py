@@ -7,6 +7,7 @@ from fastapi import APIRouter, Response, status
 
 from app.auth.deps import CurrentUser, SessionDep
 from app.auth.schemas import UserOut, UserUpdate
+from app.care import delete_user_data
 
 router = APIRouter(prefix="/me", tags=["me"])
 
@@ -31,7 +32,8 @@ def update_me(body: UserUpdate, user: CurrentUser, session: SessionDep) -> UserO
 
 @router.delete("", status_code=status.HTTP_204_NO_CONTENT)
 def delete_me(user: CurrentUser, session: SessionDep) -> Response:
-    # Later phases add the user's plants, photos and chats here, so everything is removed together.
+    # Plants, tasks and care history go too. Later phases add photos and chats here.
+    delete_user_data(session, user)
     session.delete(user)
     session.commit()
     return Response(status_code=status.HTTP_204_NO_CONTENT)

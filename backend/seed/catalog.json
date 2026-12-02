@@ -1,0 +1,402 @@
+[
+  {
+    "slug": "snake-plant", "common_name": "Snake plant", "scientific_name": "Dracaena trifasciata", "category": "houseplant",
+    "description": "Stiff, upright leaves that put up with low light and forgetful watering. One of the hardest houseplants to kill.",
+    "difficulty": "easy", "light": "low", "water_every_days": 14, "humidity": "low", "temp_min_c": 13, "temp_max_c": 32,
+    "pet_safe": false, "indoor": true, "outdoor": false, "edible": false, "air_purifying": true, "size": "medium",
+    "tips": ["Let the soil dry out completely between waterings, and water even less in winter.", "Grows faster in brighter light, but copes with a dim corner.", "Use a free-draining cactus mix in a pot with a drainage hole."],
+    "common_problems": ["Soft, mushy leaf bases: overwatering and root rot. Let it dry out and check the roots.", "Wrinkled or curling leaves: it's been too dry for too long."]
+  },
+  {
+    "slug": "pothos", "common_name": "Golden pothos", "scientific_name": "Epipremnum aureum", "category": "houseplant",
+    "description": "A fast-growing trailing vine with heart-shaped leaves. Lovely in a hanging pot or climbing a pole.",
+    "difficulty": "easy", "light": "low", "water_every_days": 7, "humidity": "medium", "temp_min_c": 15, "temp_max_c": 30,
+    "pet_safe": false, "indoor": true, "outdoor": false, "edible": false, "air_purifying": true, "size": "medium",
+    "tips": ["Water when the top 2-3 cm of soil are dry.", "Trim long vines to make it bushier. The cuttings root easily in a glass of water.", "Variegated leaves stay brighter in more light."],
+    "common_problems": ["Yellow leaves: usually too much water.", "Long bare vines with small leaves: not enough light."]
+  },
+  {
+    "slug": "zz-plant", "common_name": "ZZ plant", "scientific_name": "Zamioculcas zamiifolia", "category": "houseplant",
+    "description": "Glossy dark-green leaves on thick stems. It stores water in its roots, so it forgives missed waterings.",
+    "difficulty": "easy", "light": "low", "water_every_days": 14, "humidity": "low", "temp_min_c": 15, "temp_max_c": 30,
+    "pet_safe": false, "indoor": true, "outdoor": false, "edible": false, "air_purifying": false, "size": "medium",
+    "tips": ["Water only when the soil is completely dry.", "Bright indirect light makes it grow faster, but it tolerates low light.", "Wash your hands after handling it: the sap can irritate skin."],
+    "common_problems": ["Yellowing stems: overwatering.", "Leaning or stretching toward a window: move it somewhere brighter."]
+  },
+  {
+    "slug": "spider-plant", "common_name": "Spider plant", "scientific_name": "Chlorophytum comosum", "category": "houseplant",
+    "description": "Arching striped leaves that send out baby plants on long runners. Safe around pets.",
+    "difficulty": "easy", "light": "medium", "water_every_days": 7, "humidity": "medium", "temp_min_c": 10, "temp_max_c": 27,
+    "pet_safe": true, "indoor": true, "outdoor": false, "edible": false, "air_purifying": true, "size": "small",
+    "tips": ["Keep the soil lightly moist, letting the top few cm dry between waterings.", "Pot up the babies once they have small roots.", "Bright indirect light keeps the stripes strong."],
+    "common_problems": ["Brown leaf tips: often chlorine or fluoride in tap water, or dry air. Try rainwater or filtered water.", "Pale, washed-out leaves: too much direct sun."]
+  },
+  {
+    "slug": "peace-lily", "common_name": "Peace lily", "scientific_name": "Spathiphyllum wallisii", "category": "houseplant",
+    "description": "Dark leaves and white flowers. It droops dramatically when thirsty, which makes it a good teacher.",
+    "difficulty": "easy", "light": "low", "water_every_days": 7, "humidity": "high", "temp_min_c": 16, "temp_max_c": 30,
+    "pet_safe": false, "indoor": true, "outdoor": false, "edible": false, "air_purifying": true, "size": "medium",
+    "tips": ["Water when the top of the soil is dry, or when the leaves just start to droop.", "It likes humidity: stand it on a tray of wet pebbles.", "Give it a bit more light if you want flowers."],
+    "common_problems": ["Brown leaf tips: dry air or tap-water minerals.", "No flowers: not enough light."]
+  },
+  {
+    "slug": "monstera", "common_name": "Monstera", "scientific_name": "Monstera deliciosa", "category": "houseplant",
+    "description": "The Swiss cheese plant: big leaves that grow splits and holes as the plant matures.",
+    "difficulty": "easy", "light": "bright", "water_every_days": 7, "humidity": "medium", "temp_min_c": 18, "temp_max_c": 30,
+    "pet_safe": false, "indoor": true, "outdoor": false, "edible": false, "air_purifying": false, "size": "large",
+    "tips": ["Water when the top 5 cm of soil are dry.", "Give it a moss pole to climb. Mature leaves get bigger and more split.", "Wipe dust off the leaves now and then so they can use the light."],
+    "common_problems": ["Leaves without splits: not enough light, or the plant is still young.", "Yellow lower leaves: overwatering or a pot without drainage."]
+  },
+  {
+    "slug": "rubber-plant", "common_name": "Rubber plant", "scientific_name": "Ficus elastica", "category": "houseplant",
+    "description": "Thick, glossy leaves on an upright stem. Grows into a small indoor tree.",
+    "difficulty": "easy", "light": "bright", "water_every_days": 10, "humidity": "medium", "temp_min_c": 15, "temp_max_c": 29,
+    "pet_safe": false, "indoor": true, "outdoor": false, "edible": false, "air_purifying": true, "size": "large",
+    "tips": ["Let the top half of the soil dry before watering.", "Keep it in one bright spot: fig plants dislike being moved.", "Wipe the leaves to keep them shiny and dust-free."],
+    "common_problems": ["Dropping leaves: a sudden change in light, temperature or watering.", "Leggy growth: it needs more light."]
+  },
+  {
+    "slug": "heartleaf-philodendron", "common_name": "Heartleaf philodendron", "scientific_name": "Philodendron hederaceum", "category": "houseplant",
+    "description": "A trailing vine with soft heart-shaped leaves. Its care is almost the same as pothos.",
+    "difficulty": "easy", "light": "medium", "water_every_days": 7, "humidity": "medium", "temp_min_c": 15, "temp_max_c": 29,
+    "pet_safe": false, "indoor": true, "outdoor": false, "edible": false, "air_purifying": true, "size": "medium",
+    "tips": ["Water when the top 2-3 cm of soil are dry.", "Pinch the tips to keep it bushy.", "Cuttings root easily in water."],
+    "common_problems": ["Yellow leaves: overwatering.", "Small leaves far apart on the stem: not enough light."]
+  },
+  {
+    "slug": "chinese-evergreen", "common_name": "Chinese evergreen", "scientific_name": "Aglaonema commutatum", "category": "houseplant",
+    "description": "Patterned silver-and-green leaves that stay neat even in low light.",
+    "difficulty": "easy", "light": "low", "water_every_days": 10, "humidity": "medium", "temp_min_c": 18, "temp_max_c": 30,
+    "pet_safe": false, "indoor": true, "outdoor": false, "edible": false, "air_purifying": true, "size": "medium",
+    "tips": ["Let the top half of the soil dry out between waterings.", "Keep it away from cold drafts. It dislikes temperatures under 15 °C.", "Darker-leaved types cope with less light than the pink or red ones."],
+    "common_problems": ["Brown, crispy edges: cold drafts or dry air.", "Yellow leaves: too much water."]
+  },
+  {
+    "slug": "cast-iron-plant", "common_name": "Cast iron plant", "scientific_name": "Aspidistra elatior", "category": "houseplant",
+    "description": "Tough, dark-green leaves that tolerate shade, neglect and temperature swings. Pet-safe.",
+    "difficulty": "easy", "light": "low", "water_every_days": 14, "humidity": "low", "temp_min_c": 7, "temp_max_c": 29,
+    "pet_safe": true, "indoor": true, "outdoor": true, "edible": false, "air_purifying": false, "size": "medium",
+    "tips": ["Water when the top half of the soil is dry.", "Keep it out of direct sun, which scorches the leaves.", "It grows slowly, so it rarely needs repotting."],
+    "common_problems": ["Brown scorched patches: too much direct sun.", "Brown leaf tips: overwatering or salty soil."]
+  },
+  {
+    "slug": "parlor-palm", "common_name": "Parlor palm", "scientific_name": "Chamaedorea elegans", "category": "houseplant",
+    "description": "A small, slow-growing palm with feathery fronds that's happy in low light. Pet-safe.",
+    "difficulty": "easy", "light": "low", "water_every_days": 7, "humidity": "medium", "temp_min_c": 16, "temp_max_c": 29,
+    "pet_safe": true, "indoor": true, "outdoor": false, "edible": false, "air_purifying": true, "size": "medium",
+    "tips": ["Keep the soil slightly moist, but never soggy.", "Bright indirect light is best. Avoid direct afternoon sun.", "Remove old brown fronds at the base."],
+    "common_problems": ["Brown tips: dry air or tap-water salts.", "Yellow fronds: overwatering, or the pot doesn't drain."]
+  },
+  {
+    "slug": "areca-palm", "common_name": "Areca palm", "scientific_name": "Dypsis lutescens", "category": "houseplant",
+    "description": "A bushy palm with arching yellow-green stems. Brings a tropical feel to a bright room. Pet-safe.",
+    "difficulty": "medium", "light": "bright", "water_every_days": 7, "humidity": "high", "temp_min_c": 16, "temp_max_c": 30,
+    "pet_safe": true, "indoor": true, "outdoor": true, "edible": false, "air_purifying": true, "size": "large",
+    "tips": ["Water when the top 2-3 cm of soil are dry.", "It likes humidity: group it with other plants or use a pebble tray.", "Every few months, run plenty of water through the pot to wash out fertilizer salts."],
+    "common_problems": ["Brown leaf tips: dry air or salt build-up.", "Yellowing fronds: too much direct sun or not enough nutrients."]
+  },
+  {
+    "slug": "boston-fern", "common_name": "Boston fern", "scientific_name": "Nephrolepis exaltata", "category": "houseplant",
+    "description": "Lush, arching fronds that love humidity. Perfect for a bathroom with a window. Pet-safe.",
+    "difficulty": "medium", "light": "medium", "water_every_days": 3, "humidity": "high", "temp_min_c": 15, "temp_max_c": 27,
+    "pet_safe": true, "indoor": true, "outdoor": false, "edible": false, "air_purifying": true, "size": "medium",
+    "tips": ["Keep the soil evenly moist and never let it dry out completely.", "Mist it, or keep it in a humid room like a bathroom.", "Trim off brown fronds to keep it tidy."],
+    "common_problems": ["Crispy, browning fronds: dry air or dry soil.", "Shedding leaflets: too little humidity or light."]
+  },
+  {
+    "slug": "prayer-plant", "common_name": "Prayer plant", "scientific_name": "Maranta leuconeura", "category": "houseplant",
+    "description": "Patterned leaves that fold up at night like praying hands. Pet-safe.",
+    "difficulty": "medium", "light": "medium", "water_every_days": 5, "humidity": "high", "temp_min_c": 18, "temp_max_c": 27,
+    "pet_safe": true, "indoor": true, "outdoor": false, "edible": false, "air_purifying": false, "size": "small",
+    "tips": ["Keep the soil lightly moist, using room-temperature water.", "Rainwater or filtered water helps avoid brown leaf edges.", "Keep it out of direct sun, which fades the leaf pattern."],
+    "common_problems": ["Curled leaves: thirsty, or the air is too dry.", "Brown edges: tap-water minerals or low humidity."]
+  },
+  {
+    "slug": "baby-rubber-plant", "common_name": "Baby rubber plant", "scientific_name": "Peperomia obtusifolia", "category": "houseplant",
+    "description": "Thick, glossy round leaves on a compact plant. Pet-safe and great for a desk.",
+    "difficulty": "easy", "light": "medium", "water_every_days": 10, "humidity": "medium", "temp_min_c": 16, "temp_max_c": 27,
+    "pet_safe": true, "indoor": true, "outdoor": false, "edible": false, "air_purifying": false, "size": "small",
+    "tips": ["Its leaves store water, so let the soil dry out between waterings.", "Bright indirect light keeps it compact.", "It likes being a bit snug in its pot."],
+    "common_problems": ["Drooping, soft stems: overwatering and rot.", "Leaves dropping: sudden cold or very dry soil."]
+  },
+  {
+    "slug": "dragon-tree", "common_name": "Dragon tree", "scientific_name": "Dracaena marginata", "category": "houseplant",
+    "description": "Thin, red-edged leaves on slim woody stems. A tall, low-fuss plant.",
+    "difficulty": "easy", "light": "medium", "water_every_days": 10, "humidity": "low", "temp_min_c": 15, "temp_max_c": 30,
+    "pet_safe": false, "indoor": true, "outdoor": false, "edible": false, "air_purifying": true, "size": "large",
+    "tips": ["Let the top half of the soil dry before watering.", "It's sensitive to fluoride: rainwater or filtered water prevents brown tips.", "Cut the top off a leggy stem and it will branch."],
+    "common_problems": ["Brown tips: fluoride in tap water, or dry air.", "Lower leaves yellowing and falling: normal if only a few. Many means overwatering."]
+  },
+  {
+    "slug": "lucky-bamboo", "common_name": "Lucky bamboo", "scientific_name": "Dracaena sanderiana", "category": "houseplant",
+    "description": "Not a real bamboo. It grows in a vase of water or in soil, and is a popular gift.",
+    "difficulty": "easy", "light": "medium", "water_every_days": 7, "humidity": "medium", "temp_min_c": 16, "temp_max_c": 32,
+    "pet_safe": false, "indoor": true, "outdoor": false, "edible": false, "air_purifying": false, "size": "small",
+    "tips": ["If it grows in water, keep the roots covered and change the water every week.", "Use filtered water or rainwater: it dislikes chlorine and fluoride.", "Keep it out of direct sun."],
+    "common_problems": ["Yellow leaves or stems: chemicals in tap water, too much sun, or old water.", "Slimy roots or green algae: change the water and clean the vase."]
+  },
+  {
+    "slug": "fiddle-leaf-fig", "common_name": "Fiddle leaf fig", "scientific_name": "Ficus lyrata", "category": "houseplant",
+    "description": "Huge violin-shaped leaves. Beautiful, but fussy: it hates being moved or overwatered.",
+    "difficulty": "hard", "light": "bright", "water_every_days": 7, "humidity": "medium", "temp_min_c": 16, "temp_max_c": 29,
+    "pet_safe": false, "indoor": true, "outdoor": false, "edible": false, "air_purifying": false, "size": "large",
+    "tips": ["Water thoroughly when the top 5 cm of soil are dry, then let it drain.", "Choose its spot carefully and leave it there. Moving it often causes leaf drop.", "Turn it a quarter turn every few weeks so it grows straight."],
+    "common_problems": ["Brown spots in the middle of leaves: root rot from overwatering.", "Sudden leaf drop: a move, a cold draft, or a big change in watering."]
+  },
+  {
+    "slug": "money-tree", "common_name": "Money tree", "scientific_name": "Pachira aquatica", "category": "houseplant",
+    "description": "A braided trunk topped with shiny hand-shaped leaves. Pet-safe.",
+    "difficulty": "easy", "light": "bright", "water_every_days": 10, "humidity": "medium", "temp_min_c": 16, "temp_max_c": 29,
+    "pet_safe": true, "indoor": true, "outdoor": false, "edible": false, "air_purifying": false, "size": "large",
+    "tips": ["Water when the top half of the soil is dry.", "Give it bright indirect light, and turn it now and then for even growth.", "Make sure the pot drains well: the trunk rots if it sits in water."],
+    "common_problems": ["Yellow leaves: overwatering.", "Soft or wrinkled trunk: root rot, or very dry roots."]
+  },
+  {
+    "slug": "hoya", "common_name": "Wax plant", "scientific_name": "Hoya carnosa", "category": "houseplant",
+    "description": "Thick, waxy leaves on trailing vines, with scented star-shaped flowers. Pet-safe.",
+    "difficulty": "easy", "light": "bright", "water_every_days": 14, "humidity": "medium", "temp_min_c": 15, "temp_max_c": 29,
+    "pet_safe": true, "indoor": true, "outdoor": false, "edible": false, "air_purifying": false, "size": "medium",
+    "tips": ["Let the soil dry out between waterings: its leaves store water.", "Don't cut off old flower stalks. New flowers grow from the same spot.", "More light means more flowers."],
+    "common_problems": ["No flowers: not enough light, or the plant is still young.", "Wrinkled leaves: it needs water."]
+  },
+  {
+    "slug": "aloe-vera", "common_name": "Aloe vera", "scientific_name": "Aloe vera", "category": "succulent",
+    "description": "A succulent with thick, gel-filled leaves. The gel is a classic home remedy for minor burns.",
+    "difficulty": "easy", "light": "bright", "water_every_days": 14, "humidity": "low", "temp_min_c": 10, "temp_max_c": 32,
+    "pet_safe": false, "indoor": true, "outdoor": true, "edible": false, "air_purifying": true, "size": "small",
+    "tips": ["Water deeply, then wait until the soil is completely dry.", "Give it your sunniest window or a bright balcony.", "Use a terracotta pot and cactus mix so the roots never stay wet."],
+    "common_problems": ["Soft, brown or mushy leaves: overwatering.", "Thin, curled leaves: it's thirsty.", "Pale or stretched growth: it needs more light."]
+  },
+  {
+    "slug": "jade-plant", "common_name": "Jade plant", "scientific_name": "Crassula ovata", "category": "succulent",
+    "description": "A small succulent tree with thick, coin-shaped leaves. It can live for decades.",
+    "difficulty": "easy", "light": "full_sun", "water_every_days": 14, "humidity": "low", "temp_min_c": 10, "temp_max_c": 30,
+    "pet_safe": false, "indoor": true, "outdoor": true, "edible": false, "air_purifying": false, "size": "small",
+    "tips": ["Let the soil dry out completely between waterings.", "A few hours of direct sun keeps it compact, and the leaf edges may blush red.", "Water even less in winter."],
+    "common_problems": ["Shrivelled leaves: thirsty.", "Leaves dropping or soft stems: overwatering."]
+  },
+  {
+    "slug": "echeveria", "common_name": "Echeveria", "scientific_name": "Echeveria elegans", "category": "succulent",
+    "description": "A rosette-shaped succulent in soft blue-green. Pet-safe and easy to grow from a single leaf.",
+    "difficulty": "easy", "light": "full_sun", "water_every_days": 14, "humidity": "low", "temp_min_c": 7, "temp_max_c": 32,
+    "pet_safe": true, "indoor": true, "outdoor": true, "edible": false, "air_purifying": false, "size": "small",
+    "tips": ["Water the soil, not the rosette, and only when it's fully dry.", "It needs lots of sun. Indoors, use your brightest window.", "A fallen leaf can grow a new plant: lay it on dry soil and wait."],
+    "common_problems": ["Stretched, leaning stems: not enough light.", "Mushy, see-through leaves: too much water."]
+  },
+  {
+    "slug": "christmas-cactus", "common_name": "Christmas cactus", "scientific_name": "Schlumbergera × buckleyi", "category": "succulent",
+    "description": "A forest cactus with flat segmented stems and bright flowers in winter. Pet-safe.",
+    "difficulty": "easy", "light": "bright", "water_every_days": 7, "humidity": "medium", "temp_min_c": 15, "temp_max_c": 27,
+    "pet_safe": true, "indoor": true, "outdoor": false, "edible": false, "air_purifying": false, "size": "small",
+    "tips": ["Unlike desert cacti, it likes the soil to stay lightly moist.", "For flowers, give it long dark nights and cool temperatures in autumn.", "Don't move it while it has buds, or they may drop."],
+    "common_problems": ["Buds falling off: it was moved, caught a draft, or the soil dried out.", "Limp, wrinkled segments: under- or overwatering. Check the roots."]
+  },
+  {
+    "slug": "zebra-haworthia", "common_name": "Zebra haworthia", "scientific_name": "Haworthiopsis attenuata", "category": "succulent",
+    "description": "A small succulent with white-striped pointed leaves. Happy on a desk or windowsill. Pet-safe.",
+    "difficulty": "easy", "light": "bright", "water_every_days": 14, "humidity": "low", "temp_min_c": 10, "temp_max_c": 30,
+    "pet_safe": true, "indoor": true, "outdoor": false, "edible": false, "air_purifying": false, "size": "small",
+    "tips": ["Let the soil dry out completely before watering.", "Bright light, but not harsh midday sun.", "Use a gritty cactus mix."],
+    "common_problems": ["Leaves turning brown or red: too much direct sun.", "Soft, see-through leaves: overwatering."]
+  },
+  {
+    "slug": "ponytail-palm", "common_name": "Ponytail palm", "scientific_name": "Beaucarnea recurvata", "category": "succulent",
+    "description": "Not a real palm: a succulent with a swollen, water-storing trunk and long curly leaves. Pet-safe.",
+    "difficulty": "easy", "light": "bright", "water_every_days": 21, "humidity": "low", "temp_min_c": 10, "temp_max_c": 32,
+    "pet_safe": true, "indoor": true, "outdoor": false, "edible": false, "air_purifying": false, "size": "medium",
+    "tips": ["Water only when the soil is completely dry: the trunk stores water.", "Bright light, and some direct sun is fine.", "Keep it in a fairly small pot. It likes being snug."],
+    "common_problems": ["Soft trunk: overwatering and rot.", "Brown leaf tips: normal on older leaves. Trim them if you like."]
+  },
+  {
+    "slug": "string-of-pearls", "common_name": "String of pearls", "scientific_name": "Curio rowleyanus", "category": "succulent",
+    "description": "Trailing strands of bead-shaped leaves. Beautiful in a hanging pot, but needs careful watering.",
+    "difficulty": "medium", "light": "bright", "water_every_days": 14, "humidity": "low", "temp_min_c": 10, "temp_max_c": 29,
+    "pet_safe": false, "indoor": true, "outdoor": false, "edible": false, "air_purifying": false, "size": "small",
+    "tips": ["Water when the pearls just start to wrinkle, and never let it sit wet.", "Use a shallow pot with drainage and a gritty mix.", "Bright light with a little gentle sun."],
+    "common_problems": ["Shrivelled, flat pearls: thirsty, or rotten roots that can't drink.", "Mushy pearls and bare stems near the soil: overwatering."]
+  },
+  {
+    "slug": "basil", "common_name": "Basil", "scientific_name": "Ocimum basilicum", "category": "herb",
+    "description": "The classic cooking herb. Loves heat and sun, and grows fast from seed.",
+    "difficulty": "easy", "light": "full_sun", "water_every_days": 2, "humidity": "medium", "temp_min_c": 15, "temp_max_c": 35,
+    "pet_safe": true, "indoor": true, "outdoor": true, "edible": true, "air_purifying": false, "size": "small",
+    "tips": ["Keep the soil moist but not soggy, and water in the morning.", "Pinch off the top pair of leaves often so it grows bushy.", "Remove flower buds to keep the leaves tasty."],
+    "common_problems": ["Black spots or wilting in the cold: basil hates temperatures under 10 °C.", "Leggy, woody stems: it needs more sun and more pinching."]
+  },
+  {
+    "slug": "tulsi", "common_name": "Holy basil (tulsi)", "scientific_name": "Ocimum tenuiflorum", "category": "herb",
+    "description": "A fragrant basil grown in many Indian homes and used for tea. Loves hot, sunny spots.",
+    "difficulty": "easy", "light": "full_sun", "water_every_days": 2, "humidity": "medium", "temp_min_c": 15, "temp_max_c": 38,
+    "pet_safe": false, "indoor": false, "outdoor": true, "edible": true, "air_purifying": false, "size": "small",
+    "tips": ["Water when the top of the soil feels dry, and don't let it sit in water.", "Pinch off flower spikes so it keeps making leaves.", "Give it at least 6 hours of sun."],
+    "common_problems": ["Leaves turning black or dropping in winter: too cold.", "Powdery white spots: poor air flow. Space plants out and water the soil, not the leaves."]
+  },
+  {
+    "slug": "mint", "common_name": "Mint", "scientific_name": "Mentha spicata", "category": "herb",
+    "description": "A vigorous herb for tea and chutney. It grows so eagerly that it's best kept in its own pot.",
+    "difficulty": "easy", "light": "medium", "water_every_days": 2, "humidity": "medium", "temp_min_c": 10, "temp_max_c": 32,
+    "pet_safe": false, "indoor": true, "outdoor": true, "edible": true, "air_purifying": false, "size": "small",
+    "tips": ["Keep the soil moist. Mint is one herb that likes plenty of water.", "Grow it in its own pot: it spreads by runners and takes over beds.", "Cut it back often to keep fresh leaves coming."],
+    "common_problems": ["Leggy, sparse growth: it needs more light or a trim.", "Rust-coloured spots: a fungal disease. Remove the affected stems."]
+  },
+  {
+    "slug": "coriander", "common_name": "Coriander (cilantro)", "scientific_name": "Coriandrum sativum", "category": "herb",
+    "description": "Leaves for garnish and seeds for spice. Grows quickly, but runs to seed in hot weather.",
+    "difficulty": "medium", "light": "full_sun", "water_every_days": 2, "humidity": "medium", "temp_min_c": 10, "temp_max_c": 28,
+    "pet_safe": true, "indoor": true, "outdoor": true, "edible": true, "air_purifying": false, "size": "small",
+    "tips": ["Sow it where it will grow: it dislikes being transplanted.", "Sow a few seeds every 2-3 weeks for a steady supply.", "Grow it in the cooler months. Heat makes it flower (bolt) quickly."],
+    "common_problems": ["Plants flowering early with few leaves: too hot. Give it afternoon shade.", "Yellowing seedlings: waterlogged soil."]
+  },
+  {
+    "slug": "rosemary", "common_name": "Rosemary", "scientific_name": "Salvia rosmarinus", "category": "herb",
+    "description": "A woody, fragrant herb that likes sun and dry soil. Pet-safe.",
+    "difficulty": "easy", "light": "full_sun", "water_every_days": 7, "humidity": "low", "temp_min_c": 5, "temp_max_c": 32,
+    "pet_safe": true, "indoor": false, "outdoor": true, "edible": true, "air_purifying": false, "size": "medium",
+    "tips": ["Let the soil dry between waterings: it comes from the dry Mediterranean.", "Give it full sun and a gritty, well-drained mix.", "Trim it after flowering to keep it bushy, but don't cut into old bare wood."],
+    "common_problems": ["Brown, dropping needles: usually overwatering or poor drainage.", "White powder on leaves: powdery mildew from poor air flow."]
+  },
+  {
+    "slug": "parsley", "common_name": "Parsley", "scientific_name": "Petroselinum crispum", "category": "herb",
+    "description": "A leafy herb for garnish and cooking. Easy once it gets going, though the seeds are slow to sprout.",
+    "difficulty": "easy", "light": "full_sun", "water_every_days": 3, "humidity": "medium", "temp_min_c": 7, "temp_max_c": 27,
+    "pet_safe": false, "indoor": true, "outdoor": true, "edible": true, "air_purifying": false, "size": "small",
+    "tips": ["Soak the seeds overnight before sowing. They can take 2-4 weeks to sprout.", "Keep the soil evenly moist.", "Harvest the outer stems first so the centre keeps growing."],
+    "common_problems": ["Yellow leaves: waterlogged soil or a lack of nutrients.", "Flowering in its second year: that's normal. Sow fresh seed."]
+  },
+  {
+    "slug": "lemongrass", "common_name": "Lemongrass", "scientific_name": "Cymbopogon citratus", "category": "herb",
+    "description": "A tall, lemon-scented grass for tea and curries. Loves heat and sun.",
+    "difficulty": "easy", "light": "full_sun", "water_every_days": 3, "humidity": "medium", "temp_min_c": 10, "temp_max_c": 38,
+    "pet_safe": false, "indoor": false, "outdoor": true, "edible": true, "air_purifying": false, "size": "medium",
+    "tips": ["Keep the soil moist in hot weather.", "Grow a new plant from a shop-bought stalk: stand it in water until roots form.", "Cut stalks at soil level to harvest."],
+    "common_problems": ["Brown leaf tips: dry soil or dry air.", "Slow growth: it needs more sun, or a feed with a nitrogen fertilizer."]
+  },
+  {
+    "slug": "thyme", "common_name": "Thyme", "scientific_name": "Thymus vulgaris", "category": "herb",
+    "description": "A low, woody herb with tiny fragrant leaves. Pet-safe and copes well with dry spells.",
+    "difficulty": "easy", "light": "full_sun", "water_every_days": 7, "humidity": "low", "temp_min_c": 5, "temp_max_c": 32,
+    "pet_safe": true, "indoor": true, "outdoor": true, "edible": true, "air_purifying": false, "size": "small",
+    "tips": ["Let the soil dry out between waterings.", "Plant it in a gritty, well-drained mix with lots of sun.", "Trim it regularly to stop it getting woody."],
+    "common_problems": ["Grey, rotting stems: too much water.", "Woody, sparse plant: it needs regular trimming, or replacing every few years."]
+  },
+  {
+    "slug": "chives", "common_name": "Chives", "scientific_name": "Allium schoenoprasum", "category": "herb",
+    "description": "Grass-like leaves with a mild onion taste, and pretty purple flowers.",
+    "difficulty": "easy", "light": "full_sun", "water_every_days": 3, "humidity": "medium", "temp_min_c": 5, "temp_max_c": 30,
+    "pet_safe": false, "indoor": true, "outdoor": true, "edible": true, "air_purifying": false, "size": "small",
+    "tips": ["Keep the soil moist.", "Cut the leaves 2-3 cm above the soil. They grow back.", "Divide the clump every few years to keep it vigorous."],
+    "common_problems": ["Yellow tips: uneven watering or old leaves. Cut it back for fresh growth.", "Thin, weak leaves: it needs more light or fertilizer."]
+  },
+  {
+    "slug": "cherry-tomato", "common_name": "Cherry tomato", "scientific_name": "Solanum lycopersicum var. cerasiforme", "category": "vegetable",
+    "description": "Small, sweet tomatoes that grow well in pots. Needs sun and regular water.",
+    "difficulty": "medium", "light": "full_sun", "water_every_days": 2, "humidity": "medium", "temp_min_c": 16, "temp_max_c": 32,
+    "pet_safe": false, "indoor": false, "outdoor": true, "edible": true, "air_purifying": false, "size": "medium",
+    "tips": ["Water deeply and regularly: uneven watering makes the fruit split.", "Give it a stake or cage, and tie the stems as it grows.", "Feed it every 2 weeks with tomato fertilizer once flowers appear."],
+    "common_problems": ["A black, sunken patch at the bottom of the fruit: blossom-end rot from uneven watering.", "Yellow lower leaves: normal ageing, or a lack of nitrogen.", "Flowers dropping: too hot (over about 32 °C) or too cold at night."]
+  },
+  {
+    "slug": "chilli-pepper", "common_name": "Chilli pepper", "scientific_name": "Capsicum annuum", "category": "vegetable",
+    "description": "Compact plants with hot peppers in green, red or yellow. Great for a sunny balcony.",
+    "difficulty": "easy", "light": "full_sun", "water_every_days": 3, "humidity": "medium", "temp_min_c": 18, "temp_max_c": 35,
+    "pet_safe": false, "indoor": false, "outdoor": true, "edible": true, "air_purifying": false, "size": "small",
+    "tips": ["Let the top of the soil dry slightly between waterings.", "Pinch out the first few flowers on young plants for a bigger harvest later.", "Wash your hands after handling the fruit, and keep them away from your eyes."],
+    "common_problems": ["Flowers dropping: very hot, dry or windy weather.", "Curled leaves: aphids or mites. Check under the leaves."]
+  },
+  {
+    "slug": "lettuce", "common_name": "Lettuce", "scientific_name": "Lactuca sativa", "category": "vegetable",
+    "description": "Fast, easy salad leaves you can pick within a few weeks. Prefers cool weather.",
+    "difficulty": "easy", "light": "medium", "water_every_days": 2, "humidity": "medium", "temp_min_c": 7, "temp_max_c": 24,
+    "pet_safe": true, "indoor": false, "outdoor": true, "edible": true, "air_purifying": false, "size": "small",
+    "tips": ["Keep the soil moist: lettuce has shallow roots.", "Pick the outer leaves as you need them and let the centre keep growing.", "In hot weather, give it afternoon shade."],
+    "common_problems": ["Bitter leaves and a tall flower stalk: too hot (bolting).", "Holes in leaves: slugs or snails. Check at night."]
+  },
+  {
+    "slug": "spinach", "common_name": "Spinach", "scientific_name": "Spinacia oleracea", "category": "vegetable",
+    "description": "A quick leafy green for the cooler months. Pick the leaves young for salads, or cook them.",
+    "difficulty": "easy", "light": "medium", "water_every_days": 2, "humidity": "medium", "temp_min_c": 5, "temp_max_c": 24,
+    "pet_safe": true, "indoor": false, "outdoor": true, "edible": true, "air_purifying": false, "size": "small",
+    "tips": ["Sow in cool weather: it flowers quickly in the heat.", "Keep the soil evenly moist.", "Harvest the outer leaves first."],
+    "common_problems": ["Plants flowering early: too warm, or the days are long.", "Yellow leaves: a lack of nitrogen or waterlogged soil."]
+  },
+  {
+    "slug": "radish", "common_name": "Radish", "scientific_name": "Raphanus sativus", "category": "vegetable",
+    "description": "The fastest vegetable for beginners: some varieties are ready in about a month.",
+    "difficulty": "easy", "light": "full_sun", "water_every_days": 2, "humidity": "medium", "temp_min_c": 7, "temp_max_c": 27,
+    "pet_safe": true, "indoor": false, "outdoor": true, "edible": true, "air_purifying": false, "size": "small",
+    "tips": ["Sow seeds 1 cm deep straight into the pot, then thin the seedlings to 5 cm apart.", "Keep the soil evenly moist for crisp, mild roots.", "Harvest as soon as they're ready: old radishes get woody."],
+    "common_problems": ["All leaves and no root: too crowded, or too little sun.", "Split or very hot roots: uneven watering, or picked too late."]
+  },
+  {
+    "slug": "strawberry", "common_name": "Strawberry", "scientific_name": "Fragaria × ananassa", "category": "fruit",
+    "description": "Sweet berries from a small plant that grows happily in pots and hanging baskets. Pet-safe.",
+    "difficulty": "medium", "light": "full_sun", "water_every_days": 2, "humidity": "medium", "temp_min_c": 10, "temp_max_c": 29,
+    "pet_safe": true, "indoor": false, "outdoor": true, "edible": true, "air_purifying": false, "size": "small",
+    "tips": ["Keep the soil moist, and water at the base rather than over the leaves.", "Keep the crown (where the leaves meet) above the soil.", "Remove runners unless you want new plants, so the energy goes into fruit."],
+    "common_problems": ["Grey fuzzy mould on the fruit: improve air flow and pick fruit promptly.", "Few fruits: not enough sun."]
+  },
+  {
+    "slug": "lemon-tree", "common_name": "Lemon tree", "scientific_name": "Citrus limon", "category": "fruit",
+    "description": "A small citrus tree with fragrant flowers. Dwarf varieties fruit in large pots.",
+    "difficulty": "medium", "light": "full_sun", "water_every_days": 7, "humidity": "medium", "temp_min_c": 10, "temp_max_c": 35,
+    "pet_safe": false, "indoor": false, "outdoor": true, "edible": true, "air_purifying": false, "size": "large",
+    "tips": ["Water deeply when the top 5 cm of soil are dry.", "Feed it with a citrus fertilizer in the growing season.", "Use a large pot with very good drainage."],
+    "common_problems": ["Yellow leaves with green veins: not enough iron or magnesium. Use a citrus fertilizer.", "Leaf drop: sudden cold, or under- or overwatering."]
+  },
+  {
+    "slug": "marigold", "common_name": "Marigold", "scientific_name": "Tagetes erecta", "category": "flower",
+    "description": "Cheerful orange and yellow flowers that bloom for months and are easy to grow from seed.",
+    "difficulty": "easy", "light": "full_sun", "water_every_days": 3, "humidity": "low", "temp_min_c": 15, "temp_max_c": 35,
+    "pet_safe": false, "indoor": false, "outdoor": true, "edible": false, "air_purifying": false, "size": "small",
+    "tips": ["Water at the base when the top of the soil is dry.", "Pick off dead flowers to keep new ones coming.", "Plant them near vegetables: many gardeners use them to attract helpful insects."],
+    "common_problems": ["Grey mould on flowers: too wet or too crowded.", "Tall, floppy plants with few flowers: not enough sun, or too much fertilizer."]
+  },
+  {
+    "slug": "hibiscus", "common_name": "Hibiscus", "scientific_name": "Hibiscus rosa-sinensis", "category": "flower",
+    "description": "Large, showy tropical flowers. Each bloom lasts about a day, but new ones keep coming. Pet-safe.",
+    "difficulty": "medium", "light": "full_sun", "water_every_days": 3, "humidity": "medium", "temp_min_c": 13, "temp_max_c": 35,
+    "pet_safe": true, "indoor": false, "outdoor": true, "edible": false, "air_purifying": false, "size": "large",
+    "tips": ["Keep the soil moist in hot weather: it's thirsty while flowering.", "Feed it every 2 weeks in the growing season for lots of flowers.", "Prune in early spring to shape it and encourage new flowering stems."],
+    "common_problems": ["Yellow leaves dropping: under- or overwatering, or a sudden change in conditions.", "Buds dropping before they open: dry soil, heat stress, or pests.", "Sticky leaves: aphids or mealybugs. Check under the leaves."]
+  },
+  {
+    "slug": "sunflower", "common_name": "Sunflower", "scientific_name": "Helianthus annuus", "category": "flower",
+    "description": "Fast-growing, tall flowers that face the sun. Dwarf varieties fit in pots. Pet-safe.",
+    "difficulty": "easy", "light": "full_sun", "water_every_days": 3, "humidity": "low", "temp_min_c": 15, "temp_max_c": 35,
+    "pet_safe": true, "indoor": false, "outdoor": true, "edible": false, "air_purifying": false, "size": "large",
+    "tips": ["Sow seeds straight into the ground or a deep pot: they don't like being moved.", "Water deeply, and more often in hot weather.", "Tall varieties need a stake in windy spots."],
+    "common_problems": ["Seedlings eaten overnight: birds, slugs or snails.", "Drooping heads: normal as the seeds ripen. Otherwise, it's thirsty."]
+  },
+  {
+    "slug": "periwinkle", "common_name": "Madagascar periwinkle", "scientific_name": "Catharanthus roseus", "category": "flower",
+    "description": "Glossy leaves and five-petalled flowers that keep going through hot summers. Poisonous if eaten.",
+    "difficulty": "easy", "light": "full_sun", "water_every_days": 4, "humidity": "low", "temp_min_c": 18, "temp_max_c": 38,
+    "pet_safe": false, "indoor": false, "outdoor": true, "edible": false, "air_purifying": false, "size": "small",
+    "tips": ["Let the top of the soil dry before watering: it dislikes soggy roots.", "It loves heat and sun, and struggles in cold, wet weather.", "Pinch young plants to make them bushier."],
+    "common_problems": ["Yellow leaves and wilting: overwatering or root rot.", "Few flowers: not enough sun."]
+  },
+  {
+    "slug": "rose", "common_name": "Rose", "scientific_name": "Rosa hybrids", "category": "flower",
+    "description": "The classic flowering shrub. Miniature and patio roses do well in pots. Pet-safe, but thorny.",
+    "difficulty": "medium", "light": "full_sun", "water_every_days": 3, "humidity": "medium", "temp_min_c": 5, "temp_max_c": 32,
+    "pet_safe": true, "indoor": false, "outdoor": true, "edible": false, "air_purifying": false, "size": "medium",
+    "tips": ["Water deeply at the base, and keep the leaves dry to prevent disease.", "Remove faded flowers to encourage new ones.", "Feed it regularly in the growing season, and prune in late winter."],
+    "common_problems": ["Black spots on leaves: a fungus called black spot. Remove the affected leaves and improve air flow.", "Curled new growth with tiny insects: aphids. Wash them off with water."]
+  },
+  {
+    "slug": "jasmine", "common_name": "Arabian jasmine (mogra)", "scientific_name": "Jasminum sambac", "category": "flower",
+    "description": "Small white flowers with a famous sweet scent, often strung into garlands. Pet-safe.",
+    "difficulty": "medium", "light": "full_sun", "water_every_days": 3, "humidity": "medium", "temp_min_c": 15, "temp_max_c": 35,
+    "pet_safe": true, "indoor": false, "outdoor": true, "edible": false, "air_purifying": false, "size": "medium",
+    "tips": ["Keep the soil moist in summer while it's flowering.", "Prune after each round of flowers to encourage new growth.", "Give it at least 4-6 hours of sun for good flowering."],
+    "common_problems": ["Buds not opening: not enough sun or water.", "White fluffy spots on stems: mealybugs. Wipe them off."]
+  },
+  {
+    "slug": "moth-orchid", "common_name": "Moth orchid", "scientific_name": "Phalaenopsis hybrids", "category": "flower",
+    "description": "The easiest orchid to grow at home. Its flowers can last for months. Pet-safe.",
+    "difficulty": "medium", "light": "bright", "water_every_days": 7, "humidity": "high", "temp_min_c": 18, "temp_max_c": 29,
+    "pet_safe": true, "indoor": true, "outdoor": false, "edible": false, "air_purifying": false, "size": "small",
+    "tips": ["Water when the roots look silvery, then let it drain completely.", "Grow it in orchid bark, not normal potting soil.", "After flowering, cut the spike just above a node to encourage a new one."],
+    "common_problems": ["Wrinkled, limp leaves: root trouble. Check for rotten roots.", "Buds dropping: a draft, a move, or a sudden temperature change."]
+  }
+]

@@ -45,3 +45,17 @@ class ApiException implements Exception {
   @override
   String toString() => message;
 }
+
+/// Runs one API call and turns any failure into an [ApiException], so screens
+/// only ever have to catch one error type with a readable message.
+Future<T> guardApi<T>(Future<T> Function() request) async {
+  try {
+    return await request();
+  } catch (error) {
+    throw ApiException.from(error);
+  }
+}
+
+/// Riverpod 3 retries failed providers automatically. For screens we'd rather
+/// show the error with a "Try again" button, so providers pass `retry: noRetry`.
+Duration? noRetry(int retryCount, Object error) => null;

@@ -5,9 +5,9 @@ The main goal is **learning** how GenAI, agents and MCP work, so the app is buil
 The full approved plan is in [docs/PLAN.md](docs/PLAN.md); the phase checklist is in [README.md](README.md).
 
 ## Status
-- **Phase 0 (setup) and Phase 1 (login + 5-tab shell) are done.** Backend: 9 pytest tests pass, and a live API smoke test passed. App: `flutter analyze` is clean and 8 widget/unit tests pass.
-- **Not verified yet:** an Android build on a device. The first `flutter build apk --debug` on the old PC was interrupted before it finished (the PC was too slow), and that PC also lacked the Android SDK command-line tools. iOS has never been built (no Mac yet).
-- **Next: Phase 2.** My Plants CRUD, a catalog seeded from JSON (~50 beginner plants) with filters, care tasks and care events, then the matching Flutter screens.
+- **Phases 0, 1 and 2 are done.** Phase 2 = My Plants CRUD, a 50-plant catalog seeded from `backend/seed/catalog.json` with filters, care tasks and care history, plus the Flutter screens (Home "Today", My Plants, plant page, add/edit form, Catalog + detail). Backend: 27 pytest tests. App: `flutter analyze` clean, 23 tests.
+- **Machine: a Mac (Apple Silicon) since Phase 2.** Verified on the iOS Simulator (iPhone 18 Pro, iOS 27), the Android emulator, and the user's iPhone (`flutter run -d <device> --dart-define=API_BASE_URL=http://<mac-lan-ip>:8000`, backend started with `--host 0.0.0.0`). The project lives in `~/ShubhamNaidu/Projects/Flutter` (moved out of iCloud-synced `~/Documents`). iOS bundle id is `com.ShubhamNaidu.gardenGuide`, signing team `U8897JA78Z`.
+- **Next: Phase 3** (camera + Claude vision analysis). The `Plant` table already has `health_score`, `health_status` and `photo_path` for it.
 
 ## Decisions the user made (don't revisit without asking)
 - Backend: Python 3.12 + FastAPI + SQLModel/SQLite, managed with **uv**.
@@ -25,10 +25,13 @@ The full approved plan is in [docs/PLAN.md](docs/PLAN.md); the phase checklist i
 
 ## Layout
 ```
-backend/app/   main.py, config.py, db.py, models.py, auth/ (security, schemas, deps, routes), routers/me.py
+backend/app/   main.py, config.py, db.py, models.py, care.py (care rules), schemas.py, seed.py,
+               auth/ (security, schemas, deps, routes), routers/ (me, catalog, plants, tasks)
+backend/seed/  catalog.json (50 beginner plants)
 backend/tests/ pytest with an in-memory SQLite override (conftest.py)
-app/lib/       app/ (router with auth redirect, shell, routes, theme), core/ (config, network, storage, widgets),
-               features/{auth, home, plants, catalog, chat, camera, profile}/
+app/lib/       app/ (router with auth redirect, shell, routes, theme), core/ (config, network, storage, widgets, time_format),
+               features/{auth, home, plants, catalog, chat, camera, profile}/, each split into domain/ data/ application/ presentation/
+app/test/      fakes.dart (in-memory repositories), widget + unit tests
 docs/          PLAN.md, learning/
 ```
 
@@ -38,9 +41,15 @@ docs/          PLAN.md, learning/
 - go_router 18: URLs are case-sensitive. Tabs use `StatefulShellRoute.indexedStack`; the camera and profile screens sit on the root navigator.
 - The Dio `AuthInterceptor` refreshes and retries through a second, interceptor-free Dio, because reusing the same Dio inside a QueuedInterceptor deadlocks. `app/test/api_client_test.dart` covers this.
 - iOS: SwiftPM is enabled, so there's no Podfile. The deployment target is iOS 15; Android minSdk is 24.
-- The dev backend runs at `http://127.0.0.1:8000`. Android phone: `adb reverse tcp:8000 tcp:8000`. Physical iPhone: `--dart-define=API_BASE_URL=http://<pc-lan-ip>:8000`.
+- The dev backend runs at `http://127.0.0.1:8000`. Android phone: `adb reverse tcp:8000 tcp:8000`. Physical iPhone: `--dart-define=API_BASE_URL=http://<mac-lan-ip>:8000`.
+- **iCloud breaks iOS builds**: `~/Documents` is synced by iCloud Drive on this Mac, and codesign rejects files carrying iCloud's extended attributes ("resource fork, Finder information, or similar detritus not allowed"). Build from a folder iCloud doesn't sync (e.g. `~/Developer/...`).
+- SQLite drops time zones; columns use `UTCDateTime` (models.py) so the API always sends UTC with a `Z`. The app counts calendar days in local time (`core/time_format.dart`).
+- No migrations yet: after changing a table, delete `backend/data/garden.db` (dev only). Alembic comes later.
+- Bottom sheets and full-screen forms must use the root navigator (`useRootNavigator: true` / `parentNavigatorKey: _rootNavigatorKey`), or the tab bar and camera button cover them.
 
-## Setting up a new machine
-1. Install Git, Python 3.12, uv and Flutter stable, plus Android Studio with "Android SDK Command-line Tools" ticked, then run `flutter doctor --android-licenses`.
-2. Backend: `cd backend`, `uv sync`, copy `.env.example` to `.env`, and set `JWT_SECRET` (`uv run python -c "import secrets; print(secrets.token_urlsafe(48))"`). Then `uv run pytest` and `uv run fastapi dev app/main.py --host 127.0.0.1 --port 8000`.
-3. App: `cd app`, `flutter pub get`, `flutter test`, then `flutter run` with the phone connected.
+## Setting up a new machine (macOS)
+1. Xcode from the App Store (run it once), Android Studio with "Android SDK Command-line Tools" ticked, then `flutter doctor --android-licenses`.
+2. uv: `curl -LsSf https://astral.sh/uv/install.sh | sh` (goes to `~/.local/bin`), then `uv python install 3.12`.
+3. Flutter: `git clone -b stable https://github.com/flutter/flutter.git ~/development/flutter` and add `~/development/flutter/bin` to PATH in `~/.zshrc`. No CocoaPods needed (SwiftPM).
+4. Backend: `cd backend`, `uv sync`, `cp .env.example .env`, set `JWT_SECRET` (`uv run python -c "import secrets; print(secrets.token_urlsafe(48))"`). Then `uv run pytest` and `uv run fastapi dev app/main.py --host 127.0.0.1 --port 8000`.
+5. App: `cd app`, `flutter pub get`, `flutter test`, then `flutter run`.

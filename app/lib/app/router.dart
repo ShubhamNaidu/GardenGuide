@@ -7,10 +7,13 @@ import '../features/auth/presentation/login_screen.dart';
 import '../features/auth/presentation/register_screen.dart';
 import '../features/auth/presentation/splash_screen.dart';
 import '../features/camera/camera_screen.dart';
-import '../features/catalog/catalog_screen.dart';
+import '../features/catalog/presentation/catalog_detail_screen.dart';
+import '../features/catalog/presentation/catalog_screen.dart';
 import '../features/chat/chat_screen.dart';
 import '../features/home/home_screen.dart';
-import '../features/plants/plants_screen.dart';
+import '../features/plants/presentation/plant_detail_screen.dart';
+import '../features/plants/presentation/plant_form_screen.dart';
+import '../features/plants/presentation/plants_screen.dart';
 import '../features/profile/profile_screen.dart';
 import 'routes.dart';
 import 'shell.dart';
@@ -37,7 +40,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       }
 
       final loggedIn = auth.value != null;
-      final onAuthPage = location == Routes.login || location == Routes.register;
+      final onAuthPage =
+          location == Routes.login || location == Routes.register;
       if (!loggedIn) return onAuthPage ? null : Routes.login;
       if (onAuthPage || location == Routes.splash) return Routes.home;
       return null;
@@ -61,29 +65,90 @@ final routerProvider = Provider<GoRouter>((ref) {
         parentNavigatorKey: _rootNavigatorKey,
         builder: (_, _) => const ProfileScreen(),
       ),
+      GoRoute(
+        // /add-plant, or /add-plant?catalogId=12 from a catalog page
+        path: Routes.addPlant,
+        parentNavigatorKey: _rootNavigatorKey,
+        pageBuilder: (_, state) => MaterialPage(
+          key: state.pageKey,
+          fullscreenDialog: true,
+          child: PlantFormScreen.add(
+            catalogId: int.tryParse(
+              state.uri.queryParameters['catalogId'] ?? '',
+            ),
+          ),
+        ),
+      ),
       // The four tabs. Each branch keeps its own navigation stack, so switching
       // tabs doesn't lose your place.
       StatefulShellRoute.indexedStack(
         builder: (_, _, navigationShell) =>
             AppShell(navigationShell: navigationShell),
         branches: [
-          StatefulShellBranch(routes: [
-            GoRoute(path: Routes.home, builder: (_, _) => const HomeScreen()),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(path: Routes.plants, builder: (_, _) => const PlantsScreen()),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(
-              path: Routes.catalog,
-              builder: (_, _) => const CatalogScreen(),
-            ),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(path: Routes.chat, builder: (_, _) => const ChatScreen()),
-          ]),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(path: Routes.home, builder: (_, _) => const HomeScreen()),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.plants,
+                builder: (_, _) => const PlantsScreen(),
+                routes: [
+                  // /plants/12
+                  GoRoute(
+                    path: ':plantId',
+                    builder: (_, state) =>
+                        PlantDetailScreen(plantId: _idParam(state, 'plantId')),
+                    routes: [
+                      // /plants/12/edit, full screen over the tabs
+                      GoRoute(
+                        path: 'edit',
+                        parentNavigatorKey: _rootNavigatorKey,
+                        pageBuilder: (_, state) => MaterialPage(
+                          key: state.pageKey,
+                          fullscreenDialog: true,
+                          child: PlantFormScreen.edit(
+                            plantId: _idParam(state, 'plantId'),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.catalog,
+                builder: (_, _) => const CatalogScreen(),
+                routes: [
+                  // /catalog/5
+                  GoRoute(
+                    path: ':catalogId',
+                    builder: (_, state) => CatalogDetailScreen(
+                      catalogId: _idParam(state, 'catalogId'),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(path: Routes.chat, builder: (_, _) => const ChatScreen()),
+            ],
+          ),
         ],
       ),
     ],
   );
 });
+
+/// Reads a numeric id from the URL. A bad id ("/plants/abc") becomes -1, which
+/// simply shows "not found" instead of crashing.
+int _idParam(GoRouterState state, String name) =>
+    int.tryParse(state.pathParameters[name] ?? '') ?? -1;

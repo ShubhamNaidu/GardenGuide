@@ -10,7 +10,15 @@ abstract final class Routes {
   static const catalog = '/catalog';
   static const chat = '/chat';
 
+  // Pages inside a tab (the tab bar stays visible)
+  static String plantDetail(int plantId) => '/plants/$plantId';
+  static String catalogDetail(int catalogId) => '/catalog/$catalogId';
+
   // Full-screen pages opened on top of the tabs
   static const camera = '/camera';
   static const profile = '/profile';
+  static const addPlant = '/add-plant';
+  static String addPlantFromCatalog(int catalogId) =>
+      '/add-plant?catalogId=$catalogId';
+  static String editPlant(int plantId) => '/plants/$plantId/edit';
 }
