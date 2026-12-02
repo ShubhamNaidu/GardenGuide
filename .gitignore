@@ -1,0 +1,12 @@
+# Editors / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Secrets - never commit
+.env
+*.jks
+*.keystore
+key.properties

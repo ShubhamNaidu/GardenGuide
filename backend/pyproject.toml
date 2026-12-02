@@ -1,0 +1,25 @@
+[project]
+name = "garden-guide-backend"
+version = "0.1.0"
+description = "Garden Guide API: auth, plants, AI plant analysis and the Garden Buddy agent"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi[standard]>=0.165.0",
+    "pwdlib[argon2]>=0.4.2",
+    "pydantic-settings>=2.16.3",
+    "pyjwt>=2.15.1",
+    "sqlmodel>=0.0.50",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.uv]
+# This is an application, not a library: uv only manages the venv, it doesn't build/install it.
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
