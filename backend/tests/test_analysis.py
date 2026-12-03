@@ -67,7 +67,7 @@ def test_analysis_needs_login_and_an_api_key(client: TestClient) -> None:
     # No fake client and no key: the server says how to set it up instead of crashing.
     response = analyze(client, login_headers(client))
     assert response.status_code == 503
-    assert "ANTHROPIC_API_KEY" in response.json()["detail"]
+    assert "GEMINI_API_KEY" in response.json()["detail"]
 
 
 def test_analyze_a_new_plant(client: TestClient, fake_claude: FakeClaude) -> None:

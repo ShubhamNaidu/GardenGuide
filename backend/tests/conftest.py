@@ -27,6 +27,8 @@ def isolated_settings(tmp_path, monkeypatch) -> None:
     settings = get_settings()
     monkeypatch.setattr(settings, "upload_dir", str(tmp_path / "uploads"))
     monkeypatch.setattr(settings, "anthropic_api_key", None)
+    monkeypatch.setattr(settings, "gemini_api_key", None)
+    monkeypatch.setattr(settings, "ai_provider", "gemini")
 
 
 @pytest.fixture

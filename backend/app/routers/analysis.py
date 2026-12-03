@@ -17,11 +17,11 @@ The steps for POST /analysis, in order:
 from datetime import UTC, timedelta
 from typing import Annotated
 
-import anthropic
 from fastapi import APIRouter, File, Form, HTTPException, Response, UploadFile, status
 from sqlmodel import Session, col, select
 
-from app.ai.client import ClaudeDep, ai_error_to_http
+from app.ai.client import estimate_cost_usd
+from app.ai.provider import AIDep
 from app.ai.schemas import PlantAnalysisResult
 from app.ai.vision import PhotoContext, analyze_plant_photo
 from app.auth.deps import CurrentUser, SessionDep
@@ -127,11 +127,6 @@ def _to_out(session: Session, analysis: PlantAnalysis) -> AnalysisOut:
         if entry is not None and entry.id is not None:
             match = CatalogMatch(id=entry.id, common_name=entry.common_name)
 
-    settings = get_settings()
-    cost = (
-        analysis.input_tokens * settings.claude_input_usd_per_mtok
-        + analysis.output_tokens * settings.claude_output_usd_per_mtok
-    ) / 1_000_000
     return AnalysisOut(
         id=analysis.id,
         plant_id=analysis.plant_id,
@@ -143,7 +138,7 @@ def _to_out(session: Session, analysis: PlantAnalysis) -> AnalysisOut:
         model=analysis.model,
         input_tokens=analysis.input_tokens,
         output_tokens=analysis.output_tokens,
-        estimated_cost_usd=round(cost, 4),
+        estimated_cost_usd=estimate_cost_usd(analysis.model, analysis.input_tokens, analysis.output_tokens),
     )
 
 
@@ -154,7 +149,7 @@ def _to_out(session: Session, analysis: PlantAnalysis) -> AnalysisOut:
 def analyze_photo(
     user: CurrentUser,
     session: SessionDep,
-    claude: ClaudeDep,
+    ai: AIDep,
     photo: Annotated[UploadFile, File(description="JPEG, PNG or HEIC photo of the plant")],
     note: Annotated[str | None, Form(max_length=500)] = None,
     plant_id: Annotated[int | None, Form(description="Your plant this photo is of, if any")] = None,
@@ -174,10 +169,7 @@ def analyze_photo(
 
     # 2 + 3. Gather context and ask Claude.
     context = _gather_context(session, user, plant, note.strip() if note and note.strip() else None)
-    try:
-        result, usage = analyze_plant_photo(claude, jpeg, context)
-    except anthropic.APIError as error:
-        raise ai_error_to_http(error) from error
+    result, usage = analyze_plant_photo(ai, jpeg, context)
 
     # 4. Keep the photo and the answer.
     analysis = PlantAnalysis(

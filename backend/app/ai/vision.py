@@ -1,17 +1,15 @@
-"""Plant photo analysis: one Claude vision call with a structured answer.
+"""Plant photo analysis: one AI vision call with a structured answer.
 
 The flow is: photo + context -> Claude -> `PlantAnalysisResult`. There's no agent or tool use
 here; one well-prepared request is enough. Phase 4 builds the chat agent on top.
 """
 
-import base64
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 
-import anthropic
-
-from app.ai.client import FALLBACK_BETA, Usage, read_parsed
+from app.ai.client import Usage
+from app.ai.provider import AI
 from app.ai.schemas import PlantAnalysisResult, clamp_numbers
 from app.config import get_settings
 
@@ -65,41 +63,14 @@ def build_context_text(ctx: PhotoContext) -> str:
     return "\n".join(lines)
 
 
-def analyze_plant_photo(
-    client: anthropic.Anthropic, jpeg: bytes, ctx: PhotoContext
-) -> tuple[PlantAnalysisResult, Usage]:
-    """Send the photo and context to Claude and get back a validated `PlantAnalysisResult`.
-
-    Raises anthropic.APIError on API failures and HTTPException on refusals or cut-off answers.
-    """
-    settings = get_settings()
-    response = client.beta.messages.parse(
-        model=settings.claude_model,
-        max_tokens=16000,
+def analyze_plant_photo(ai: AI, jpeg: bytes, ctx: PhotoContext) -> tuple[PlantAnalysisResult, Usage]:
+    """Send the photo and context to the AI and get back a validated `PlantAnalysisResult`."""
+    result, usage = ai.ask(
         system=SYSTEM_PROMPT,
-        messages=[
-            {
-                "role": "user",
-                "content": [
-                    # The image goes first, then the text about it.
-                    {
-                        "type": "image",
-                        "source": {
-                            "type": "base64",
-                            "media_type": "image/jpeg",
-                            "data": base64.standard_b64encode(jpeg).decode("ascii"),
-                        },
-                    },
-                    {"type": "text", "text": build_context_text(ctx)},
-                ],
-            }
-        ],
-        # Structured output: the answer must match PlantAnalysisResult.
-        output_format=PlantAnalysisResult,
-        # Effort controls how much Claude thinks before answering (and so cost and time).
-        output_config={"effort": settings.analysis_effort},
-        betas=[FALLBACK_BETA],
-        fallbacks="default",
+        text=build_context_text(ctx),
+        jpeg=jpeg,
+        schema=PlantAnalysisResult,
+        effort=get_settings().analysis_effort,
+        max_tokens=16000,
     )
-    result, usage = read_parsed(response)
     return clamp_numbers(result), usage

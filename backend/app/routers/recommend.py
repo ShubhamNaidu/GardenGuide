@@ -4,11 +4,10 @@ The quiz answers become a short text, Claude picks plants from our catalog, and 
 picks whose slug really exists. Needs a login, because every call costs money.
 """
 
-import anthropic
 from fastapi import APIRouter
 from sqlmodel import select
 
-from app.ai.client import ClaudeDep, ai_error_to_http
+from app.ai.provider import AIDep
 from app.ai.recommend import recommend_plants
 from app.auth.deps import CurrentUser, SessionDep
 from app.models import CatalogPlant
@@ -35,12 +34,9 @@ def answers_text(body: RecommendRequest, experience_level: str, location: str | 
 
 
 @router.post("/recommend")
-def recommend(body: RecommendRequest, user: CurrentUser, session: SessionDep, claude: ClaudeDep) -> RecommendOut:
+def recommend(body: RecommendRequest, user: CurrentUser, session: SessionDep, ai: AIDep) -> RecommendOut:
     catalog = list(session.exec(select(CatalogPlant).order_by(CatalogPlant.slug)).all())
-    try:
-        result, usage = recommend_plants(claude, catalog, answers_text(body, user.experience_level, user.location))
-    except anthropic.APIError as error:
-        raise ai_error_to_http(error) from error
+    result, usage = recommend_plants(ai, catalog, answers_text(body, user.experience_level, user.location))
 
     by_slug = {plant.slug: plant for plant in catalog}
     picks: list[RecommendedPlantOut] = []

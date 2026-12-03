@@ -13,7 +13,7 @@ Coming in later phases: `mcp_server/`, `knowledge/`, `ml/`, `evals/`.
 
 ## Run it locally (macOS)
 
-**1. Backend** (first time: `cp backend/.env.example backend/.env`, then set `JWT_SECRET` and, for the AI features, `ANTHROPIC_API_KEY`)
+**1. Backend** (first time: `cp backend/.env.example backend/.env`, then set `JWT_SECRET` and, for the AI features, `GEMINI_API_KEY`)
 ```bash
 cd backend
 uv run fastapi dev app/main.py --host 127.0.0.1 --port 8000

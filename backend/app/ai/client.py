@@ -1,15 +1,14 @@
-"""The single place the backend creates the Claude client and turns its errors into HTTP errors.
+"""Asks Claude, and turns its errors into HTTP errors. provider.py picks Claude or Gemini."""
 
-Routes get the client through the `ClaudeDep` dependency, so tests can swap in a fake one and
-never call the real API (or spend money).
-"""
-
+import base64
 from dataclasses import dataclass
 from functools import lru_cache
-from typing import Annotated, Any
+from typing import Any
 
 import anthropic
-from fastapi import Depends, HTTPException, status
+from fastapi import HTTPException, status
+
+from pydantic import BaseModel
 
 from app.config import get_settings
 
@@ -19,23 +18,10 @@ FALLBACK_BETA = "server-side-fallback-2026-07-01"
 
 
 @lru_cache
-def _make_client(api_key: str) -> anthropic.Anthropic:
+def make_claude_client(api_key: str) -> anthropic.Anthropic:
     # Analysis can take a while (the model looks closely and thinks), so allow up to 2 minutes.
     # The SDK already retries rate limits, 5xx errors and dropped connections twice.
     return anthropic.Anthropic(api_key=api_key, timeout=120.0, max_retries=2)
-
-
-def get_claude() -> anthropic.Anthropic:
-    api_key = get_settings().anthropic_api_key
-    if not api_key:
-        raise HTTPException(
-            status.HTTP_503_SERVICE_UNAVAILABLE,
-            "The AI isn't set up yet: add ANTHROPIC_API_KEY to backend/.env and restart the server.",
-        )
-    return _make_client(api_key)
-
-
-ClaudeDep = Annotated[anthropic.Anthropic, Depends(get_claude)]
 
 
 @dataclass
@@ -49,12 +35,16 @@ class Usage:
 
     @property
     def estimated_cost_usd(self) -> float:
-        settings = get_settings()
-        cost = (
-            self.input_tokens * settings.claude_input_usd_per_mtok
-            + self.output_tokens * settings.claude_output_usd_per_mtok
-        ) / 1_000_000
-        return round(cost, 4)
+        return estimate_cost_usd(self.model, self.input_tokens, self.output_tokens)
+
+
+def estimate_cost_usd(model: str, input_tokens: int, output_tokens: int) -> float:
+    """Gemini counts as free, because we use its free tier with billing off."""
+    if not model.startswith("claude"):
+        return 0.0
+    settings = get_settings()
+    cost = input_tokens * settings.claude_input_usd_per_mtok + output_tokens * settings.claude_output_usd_per_mtok
+    return round(cost / 1_000_000, 4)
 
 
 def read_parsed(response: Any) -> tuple[Any, Usage]:
@@ -96,3 +86,34 @@ def ai_error_to_http(error: anthropic.APIError) -> HTTPException:
     if isinstance(error, anthropic.BadRequestError):
         return HTTPException(status.HTTP_502_BAD_GATEWAY, f"The AI rejected the request: {error.message}")
     return HTTPException(status.HTTP_502_BAD_GATEWAY, "The AI service had a problem. Please try again.")
+
+
+class ClaudeAI:
+    def __init__(self, client: anthropic.Anthropic) -> None:
+        self.client = client
+
+    def ask[T: BaseModel](
+        self, *, system: str, text: str, schema: type[T], effort: str, max_tokens: int, jpeg: bytes | None = None
+    ) -> tuple[T, Usage]:
+        content: list[dict] = []
+        if jpeg:  # the image goes first, then the text about it
+            data = base64.standard_b64encode(jpeg).decode("ascii")
+            content.append(
+                {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": data}}
+            )
+        content.append({"type": "text", "text": text})
+        try:
+            response = self.client.beta.messages.parse(
+                model=get_settings().claude_model,
+                max_tokens=max_tokens,
+                # Same for every request, so marked for prompt caching.
+                system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
+                messages=[{"role": "user", "content": content}],
+                output_format=schema,
+                output_config={"effort": effort},
+                betas=[FALLBACK_BETA],
+                fallbacks="default",
+            )
+        except anthropic.APIError as error:
+            raise ai_error_to_http(error) from error
+        return read_parsed(response)

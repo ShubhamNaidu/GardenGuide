@@ -1,5 +1,7 @@
 # 03 · Vision, structured output, and what an LLM call costs
 
+> **Now running on Gemini.** Set `GEMINI_API_KEY` (free key from https://aistudio.google.com/). `AI_PROVIDER=gemini` or `claude` picks the AI ([provider.py](../../backend/app/ai/provider.py)). The ideas below are the same; the code examples show the Claude version ([client.py](../../backend/app/ai/client.py)), and [gemini.py](../../backend/app/ai/gemini.py) is the Gemini version.
+
 Phase 3 makes the first real AI call. You photograph a plant, and Claude says what it is, how healthy it looks and what to do next. The answer is shown as cards, not a chat message. The catalog also gets a "Recommend for me" quiz, a second, smaller call.
 
 ## The whole trip of one photo
@@ -67,7 +69,7 @@ The schema is a Pydantic class ([ai/schemas.py](../../backend/app/ai/schemas.py)
 - Photos are served by the backend behind your login (`GET /plants/{id}/photo`). The app loads them through Dio, which sends the token, and shows them with `Image.memory`.
 
 ## Try it
-1. Put your key in `backend/.env` (`ANTHROPIC_API_KEY=...`) and restart the backend.
+1. Put your key in `backend/.env` (`GEMINI_API_KEY=...`) and restart the backend.
 2. In Swagger (`/docs`), log in, then `POST /analysis` with a photo. Look at `result`, `input_tokens`, `output_tokens` and `estimated_cost_usd`.
 3. Photograph a plant you've already added, with a note like "leaves going yellow". Save it, then check again in a few days and read the `trend_note`.
 4. Change `ANALYSIS_EFFORT=low` in `.env`, restart, analyze the same photo, and compare the tokens, the time and the answer.

@@ -10,7 +10,8 @@ from typing import Any
 
 import pytest
 
-from app.ai.client import get_claude
+from app.ai.client import ClaudeAI
+from app.ai.provider import get_ai
 from app.ai.schemas import (
     Action,
     CareSummary,
@@ -56,9 +57,9 @@ class FakeClaude:
 def fake_claude() -> Iterator[FakeClaude]:
     fake = FakeClaude()
     fake.reply = monstera_result()
-    app.dependency_overrides[get_claude] = lambda: fake
+    app.dependency_overrides[get_ai] = lambda: ClaudeAI(fake)
     yield fake
-    app.dependency_overrides.pop(get_claude, None)
+    app.dependency_overrides.pop(get_ai, None)
 
 
 def monstera_result() -> PlantAnalysisResult:
