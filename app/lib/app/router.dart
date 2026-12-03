@@ -11,7 +11,7 @@ import '../features/camera/camera_screen.dart';
 import '../features/catalog/presentation/catalog_detail_screen.dart';
 import '../features/catalog/presentation/catalog_screen.dart';
 import '../features/catalog/presentation/recommend_screen.dart';
-import '../features/chat/chat_screen.dart';
+import '../features/chat/presentation/chat_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/plants/presentation/plant_detail_screen.dart';
 import '../features/plants/presentation/plant_form_screen.dart';

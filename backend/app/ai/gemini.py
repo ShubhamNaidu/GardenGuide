@@ -5,14 +5,26 @@ On the free tier Google may use what you send to improve its products.
 
 from functools import lru_cache
 
+import httpx
+import httpx2
 from fastapi import HTTPException, status
 from google import genai
 from google.genai import errors, types
-from httpx import RequestError
 from pydantic import BaseModel, ValidationError
 
 from app.ai.client import Usage
 from app.config import get_settings
+
+# Google's SDK uses httpx2 when it's installed, otherwise httpx. Their errors are unrelated
+# classes, so we watch for both.
+NETWORK_ERRORS = (httpx.RequestError, httpx2.RequestError)
+
+
+def should_try_backup(error: Exception) -> bool:
+    """True when the main model is overloaded or too slow."""
+    if isinstance(error, errors.APIError):
+        return error.code in (503, 504)
+    return isinstance(error, (httpx.TimeoutException, httpx2.TimeoutException))
 
 
 @lru_cache
@@ -43,13 +55,13 @@ class GeminiAI:
         try:
             try:
                 response = generate(model=settings.gemini_model, contents=contents, config=config)
-            except errors.APIError as error:
-                if error.code not in (503, 504):  # 503/504 = Google is overloaded
+            except (errors.APIError, *NETWORK_ERRORS) as error:
+                if not should_try_backup(error):
                     raise
                 response = generate(model=settings.gemini_backup_model, contents=contents, config=config)
         except errors.APIError as error:
-            raise _to_http(error) from error
-        except RequestError as error:  # no network, or too slow
+            raise gemini_error_to_http(error) from error
+        except NETWORK_ERRORS as error:  # no network, or too slow
             raise HTTPException(status.HTTP_502_BAD_GATEWAY, "Couldn't reach the AI service. Please try again.") from error
 
         # Check why it stopped before trusting the answer.
@@ -82,7 +94,7 @@ class GeminiAI:
         )
 
 
-def _to_http(error: errors.APIError) -> HTTPException:
+def gemini_error_to_http(error: errors.APIError) -> HTTPException:
     if error.code in (401, 403) or "API key" in (error.message or ""):
         return HTTPException(503, "The Gemini API key in backend/.env was rejected. Check it and restart the server.")
     if error.code == 402:

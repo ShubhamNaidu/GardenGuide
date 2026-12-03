@@ -247,3 +247,38 @@ class CareEvent(SQLModel, table=True):
     note: str | None = Field(default=None, max_length=1000)
     happened_at: datetime = Field(default_factory=utcnow, sa_type=UTCDateTime)
     created_at: datetime = Field(default_factory=utcnow, sa_type=UTCDateTime)
+
+
+# ---------------------------------------------------------------- Garden Buddy chat (Phase 4)
+
+
+class ChatSession(SQLModel, table=True):
+    """One conversation. "New chat" starts another; the app shows the newest."""
+
+    id: int | None = Field(default=None, primary_key=True)
+    user_id: int = Field(foreign_key="user.id", index=True)
+    created_at: datetime = Field(default_factory=utcnow, sa_type=UTCDateTime)
+
+
+class ChatMessage(SQLModel, table=True):
+    id: int | None = Field(default=None, primary_key=True)
+    session_id: int = Field(foreign_key="chatsession.id", index=True)
+    role: str = Field(max_length=10)  # "user" or "model"
+    text: str
+    had_photo: bool = False  # the photo itself isn't kept
+    created_at: datetime = Field(default_factory=utcnow, sa_type=UTCDateTime)
+
+
+class ChatAction(SQLModel, table=True):
+    """A change Garden Buddy wants to make. Nothing happens until the user taps Confirm."""
+
+    id: int | None = Field(default=None, primary_key=True)
+    session_id: int = Field(foreign_key="chatsession.id", index=True)
+    message_id: int | None = Field(default=None, foreign_key="chatmessage.id")  # the reply it's shown under
+    user_id: int = Field(foreign_key="user.id", index=True)
+    plant_id: int
+    kind: str = Field(max_length=20)  # "task" or "care"
+    label: str = Field(max_length=300)
+    args: dict = Field(default_factory=dict, sa_type=JSON)
+    status: str = Field(default="pending", max_length=10)  # pending | confirmed | dismissed
+    created_at: datetime = Field(default_factory=utcnow, sa_type=UTCDateTime)

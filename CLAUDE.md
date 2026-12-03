@@ -5,10 +5,10 @@ The main goal is **learning** how GenAI, agents and MCP work, so the app is buil
 The full approved plan is in [docs/PLAN.md](docs/PLAN.md); the phase checklist is in [README.md](README.md).
 
 ## Status
-- **Phases 0-3 are done.** Phase 2 = My Plants CRUD, a 50-plant catalog (`backend/seed/catalog.json`), care tasks and history. Phase 3 = photo check (image_picker → `POST /analysis` → Claude vision with structured output → result cards → save as plant + AI tasks) and the catalog's "Recommend for me" quiz. Backend: 42 pytest tests. App: `flutter analyze` clean, 28 tests.
+- **Phases 0-4 are done.** Phase 4 = Garden Buddy chat on Gemini: hand-written loop (`ai/agent/loop.py`), tools (`ai/agent/tools.py`), SSE (`routers/chat.py`); writes are proposals the user confirms. Chat is Gemini-only; memory across turns is text only. Phase 2 = My Plants CRUD, a 50-plant catalog (`backend/seed/catalog.json`), care tasks and history. Phase 3 = photo check (image_picker → `POST /analysis` → Claude vision with structured output → result cards → save as plant + AI tasks) and the catalog's "Recommend for me" quiz. Backend: 58 pytest tests. App: `flutter analyze` clean, 31 tests.
 - **Machine: a Mac (Apple Silicon).** Verified on the iOS Simulator, the Android emulator and the user's iPhone (`flutter run -d <device> --dart-define=API_BASE_URL=http://<mac-lan-ip>:8000`, backend started with `--host 0.0.0.0`). The project lives in `~/ShubhamNaidu/Projects/Flutter` (moved out of iCloud-synced `~/Documents`). iOS bundle id `com.ShubhamNaidu.gardenGuide`, signing team `U8897JA78Z`.
-- **AI provider: Gemini free tier for now** (user decision, Dec 2026: API use isn't covered by their plans). `AI_PROVIDER=gemini|claude` in `backend/.env` selects it (`ai/provider.py`); the user adds `GEMINI_API_KEY`. Plan Phase 4 chat on Gemini too. Without it, AI endpoints return 503 with setup instructions. Tests always use the fake client in `backend/tests/fake_claude.py` and strip any real key.
-- **Next: Phase 4** (Garden Buddy chat: hand-written agent loop, tools, SSE streaming).
+- **AI provider: Gemini free tier for now** (user decision, Dec 2026: API use isn't covered by their plans). `AI_PROVIDER=gemini|claude` in `backend/.env` selects it (`ai/provider.py`); the user adds `GEMINI_API_KEY`. Without it, AI endpoints return 503 with setup instructions. Tests always use the fake client in `backend/tests/fake_claude.py` and strip any real key.
+- **Next: Phase 5** (MCP server).
 
 ## Decisions the user made (don't revisit without asking)
 - Backend: Python 3.12 + FastAPI + SQLModel/SQLite, managed with **uv**.

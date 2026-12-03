@@ -1,6 +1,8 @@
 import json
+from types import SimpleNamespace
 
 import httpx
+import httpx2
 import pytest
 from fastapi import HTTPException
 from google import genai
@@ -78,3 +80,23 @@ def test_gemini_problems(reply: dict, expected: int) -> None:
 def test_uses_backup_model_when_busy() -> None:
     _, _, sent = ask(busy="gemini-3.8-flash:")
     assert "gemini-3.5-flash-lite" in sent["url"]
+
+
+def test_uses_backup_model_when_slow() -> None:
+    asked = []
+
+    def generate(*, model: str, **_):
+        asked.append(model)
+        if len(asked) == 1:
+            raise httpx2.ReadTimeout("slow")
+        return types.GenerateContentResponse.model_validate(
+            {
+                "candidates": [
+                    {"finish_reason": "STOP", "content": {"parts": [{"text": monstera_result().model_dump_json()}]}}
+                ]
+            }
+        )
+
+    client = SimpleNamespace(models=SimpleNamespace(generate_content=generate))
+    GeminiAI(client).ask(system="s", text="t", schema=PlantAnalysisResult, effort="low", max_tokens=10)
+    assert asked == ["gemini-3.8-flash", "gemini-3.5-flash-lite"]

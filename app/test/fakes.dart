@@ -10,6 +10,8 @@ import 'package:garden_guide/features/camera/photo_picker.dart';
 import 'package:garden_guide/features/catalog/domain/recommendation.dart';
 import 'package:garden_guide/features/auth/application/auth_controller.dart';
 import 'package:garden_guide/features/auth/domain/user.dart';
+import 'package:garden_guide/features/chat/data/chat_repository.dart';
+import 'package:garden_guide/features/chat/domain/chat.dart';
 import 'package:garden_guide/features/catalog/data/catalog_repository.dart';
 import 'package:garden_guide/features/catalog/domain/catalog_plant.dart';
 import 'package:garden_guide/features/plants/data/plants_repository.dart';
@@ -32,6 +34,7 @@ Widget testApp({
   FakeCatalog? catalog,
   FakeAnalysis? analysis,
   FakePhotoPicker? picker,
+  FakeChat? chat,
 }) {
   final fakeGarden = garden ?? FakeGarden();
   return ProviderScope(
@@ -43,6 +46,7 @@ Widget testApp({
       analysisRepositoryProvider.overrideWithValue(
         analysis ?? FakeAnalysis(fakeGarden),
       ),
+      chatRepositoryProvider.overrideWithValue(chat ?? FakeChat()),
       photoPickerProvider.overrideWithValue(picker ?? FakePhotoPicker()),
     ],
     child: const GardenGuideApp(),
@@ -560,4 +564,28 @@ class FakePhotoPicker implements PhotoPicker {
     if (error != null) throw error!;
     return path;
   }
+}
+
+// ---------------------------------------------------------------- chat
+
+class FakeChat implements ChatRepository {
+  List<Map<String, dynamic>> events = [];
+  final sent = <String>[];
+  final answers = <(int, bool)>[];
+
+  @override
+  Future<List<ChatMessage>> load() async => const [];
+
+  @override
+  Future<List<ChatMessage>> startNew() async => const [];
+
+  @override
+  Stream<Map<String, dynamic>> send(String text, {String? photoPath}) {
+    sent.add(text);
+    return Stream.fromIterable(events);
+  }
+
+  @override
+  Future<void> answerAction(int id, {required bool confirm}) async =>
+      answers.add((id, confirm));
 }

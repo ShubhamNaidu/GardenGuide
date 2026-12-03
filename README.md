@@ -40,7 +40,7 @@ iOS builds fail with "resource fork, Finder information, or similar detritus not
 - [x] 1 Skeleton + login (JWT), 5-tab shell
 - [x] 2 My Plants + Catalog (no AI yet): CRUD, catalog filters, tasks, care history
 - [x] 3 Camera + Claude vision analysis (structured output), "Recommend for me" quiz
-- [ ] 4 Garden Buddy chat: hand-written agent loop, tools, streaming
+- [x] 4 Garden Buddy chat: hand-written agent loop, tools, streaming
 - [ ] 5 MCP server + backend as MCP client
 - [ ] 6 RAG + specialist APIs (Pl@ntNet, weather)
 - [ ] 7 Multi-agent + guardrails

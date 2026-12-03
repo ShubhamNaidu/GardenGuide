@@ -14,6 +14,9 @@ from app.models import (
     CareEventKind,
     CareTask,
     CatalogPlant,
+    ChatAction,
+    ChatMessage,
+    ChatSession,
     Plant,
     PlantAnalysis,
     TaskCategory,
@@ -114,6 +117,14 @@ def delete_plant_with_history(session: Session, plant: Plant) -> None:
 
 def delete_user_data(session: Session, user: User) -> None:
     """Delete everything a user owns, before deleting the account itself. Doesn't commit."""
+    for action in session.exec(select(ChatAction).where(ChatAction.user_id == user.id)).all():
+        session.delete(action)
+    session.flush()
+    for chat in session.exec(select(ChatSession).where(ChatSession.user_id == user.id)).all():
+        for message in session.exec(select(ChatMessage).where(ChatMessage.session_id == chat.id)).all():
+            session.delete(message)
+        session.flush()
+        session.delete(chat)
     for plant in session.exec(select(Plant).where(Plant.user_id == user.id)).all():
         delete_plant_with_history(session, plant)
     # Photo checks that were never saved to a plant.
