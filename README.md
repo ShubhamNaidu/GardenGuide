@@ -1,7 +1,7 @@
 # Garden Guide
 
 A gardening guide for beginners (Android + iOS, built with Flutter) with a Python backend that runs the AI:
-plant photo analysis, a chatbot agent ("Garden Buddy"), an MCP server, RAG, and our own ML model.
+plant photo analysis, a "Recommend for me" quiz and a chatbot agent ("Garden Buddy").
 It's a learning project, so every phase adds one AI concept. See [docs/learning/](docs/learning/).
 
 ```
@@ -9,7 +9,6 @@ app/          Flutter app (Android + iOS)
 backend/      FastAPI server: auth, plants, AI (the API key lives only here)
 docs/learning Notes explaining each concept, phase by phase
 ```
-Coming in later phases: `mcp_server/`, `knowledge/`, `ml/`, `evals/`.
 
 ## Run it locally (macOS)
 
@@ -41,9 +40,11 @@ iOS builds fail with "resource fork, Finder information, or similar detritus not
 - [x] 2 My Plants + Catalog (no AI yet): CRUD, catalog filters, tasks, care history
 - [x] 3 Camera + Claude vision analysis (structured output), "Recommend for me" quiz
 - [x] 4 Garden Buddy chat: hand-written agent loop, tools, streaming
-- [ ] 5 MCP server + backend as MCP client
-- [ ] 6 RAG + specialist APIs (Pl@ntNet, weather)
-- [ ] 7 Multi-agent + guardrails
-- [ ] 8 Own leaf-disease model (transfer learning → ONNX)
-- [ ] 9 Evals + observability
-- [ ] 10 Deploy + Play Store / TestFlight
+
+The project stops here for now. These ideas are out of scope and may be picked up later:
+- 5 MCP server + backend as MCP client
+- 6 RAG + specialist APIs (Pl@ntNet, weather)
+- 7 Multi-agent + guardrails
+- 8 Own leaf-disease model (transfer learning → ONNX)
+- 9 Evals + observability
+- 10 Deploy + Play Store / TestFlight

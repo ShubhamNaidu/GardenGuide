@@ -8,13 +8,13 @@ The full approved plan is in [docs/PLAN.md](docs/PLAN.md); the phase checklist i
 - **Phases 0-4 are done.** Phase 4 = Garden Buddy chat on Gemini: hand-written loop (`ai/agent/loop.py`), tools (`ai/agent/tools.py`), SSE (`routers/chat.py`); writes are proposals the user confirms. Chat is Gemini-only; memory across turns is text only. Phase 2 = My Plants CRUD, a 50-plant catalog (`backend/seed/catalog.json`), care tasks and history. Phase 3 = photo check (image_picker → `POST /analysis` → Claude vision with structured output → result cards → save as plant + AI tasks) and the catalog's "Recommend for me" quiz. Backend: 58 pytest tests. App: `flutter analyze` clean, 31 tests.
 - **Machine: a Mac (Apple Silicon).** Verified on the iOS Simulator, the Android emulator and the user's iPhone (`flutter run -d <device> --dart-define=API_BASE_URL=http://<mac-lan-ip>:8000`, backend started with `--host 0.0.0.0`). The project lives in `~/ShubhamNaidu/Projects/Flutter` (moved out of iCloud-synced `~/Documents`). iOS bundle id `com.ShubhamNaidu.gardenGuide`, signing team `U8897JA78Z`.
 - **AI provider: Gemini free tier for now** (user decision, Dec 2026: API use isn't covered by their plans). `AI_PROVIDER=gemini|claude` in `backend/.env` selects it (`ai/provider.py`); the user adds `GEMINI_API_KEY`. Without it, AI endpoints return 503 with setup instructions. Tests always use the fake client in `backend/tests/fake_claude.py` and strip any real key.
-- **Next: Phase 5** (MCP server).
+- **The project stops at Phase 4** (user decision, Dec 2026). Phases 5-10 (MCP, RAG, multi-agent, own model, evals, deploy) are out of scope; don't start them unless the user asks.
 
 ## Decisions the user made (don't revisit without asking)
 - Backend: Python 3.12 + FastAPI + SQLModel/SQLite, managed with **uv**.
 - Auth: own email/password + JWT. Access token 30 min, refresh token 30 days, Argon2 via pwdlib. No Firebase/Supabase.
-- Plant photo AI: Claude vision with structured output (`messages.parse` + Pydantic) first, then Pl@ntNet species-ID as an agent tool, then our own trained leaf-disease model (Colab → ONNX).
-- Chatbot ("Garden Buddy"): **hand-written agent loop on the Messages API** (not Managed Agents), so every step is visible. The backend is an MCP client of our own FastMCP server (`mcp_server/`, Phase 5).
+- Plant photo AI: Claude vision with structured output (`messages.parse` + Pydantic). It currently runs on Gemini. Pl@ntNet and our own leaf-disease model were planned for later phases and are out of scope.
+- Chatbot ("Garden Buddy"): **hand-written agent loop on the Messages API** (not Managed Agents), so every step is visible. Its tools are plain Python functions; an MCP server was planned for Phase 5 and is out of scope.
 - Claude model comes from the `CLAUDE_MODEL` env var, default `claude-opus-5-5`. The API key lives only in `backend/.env` and never in the app.
 - Both platforms in every phase: permissions, Info.plist / AndroidManifest keys, notifications, HEIC → JPEG, and store rules. In-app account deletion (`DELETE /me`) already exists because the App Store requires it.
 

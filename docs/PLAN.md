@@ -1,5 +1,7 @@
 # Garden Guide — Flutter app + AI backend (learning project)
 
+> **Status (Dec 2026): finished at Phase 4.** Phases 0-4 are the final scope for now. Phases 5-10 below are kept as ideas for later and are not planned work. The AI runs on Gemini's free tier instead of Claude, and development moved to a Mac; the rest of this file is the original plan.
+
 ## Context
 A beginner gardener's app: a login, a camera that analyses plant photos, a "My Plants" list (name, maturity, health, actions to take), a plant catalog, and a chatbot. The real goal is learning: LLM calls, multimodal input, structured outputs, tool use, agents, MCP, RAG, multi-agent setups, classic ML and evals. Each phase below adds one concept and leaves the app runnable.
 
@@ -109,6 +111,9 @@ docs/learning/
 2. **My Plants + Catalog (no AI yet):** plant CRUD, catalog seed and filters, detail screens, "add to my garden", tasks, care events.
 3. **Camera + vision analysis:** camera screen, permission handling (including "denied → open Settings") on both platforms, HEIC/rotation/compression, `/analysis`, `PlantAnalysisResult`, result screen, save → plant + tasks. "Recommend for me" quiz. **First iOS build check** (Mac or CI → TestFlight).
 4. **Garden Buddy v1:** hand-written agent loop with plain Python-function tools, SSE streaming, chat UI with tool chips and photo attach, chat sessions saved to DB, prompt caching.
+
+**Out of scope for now (ideas for later):**
+
 5. **MCP:** move the tools into `garden_mcp` (tools + resources + prompts), make the backend an MCP client over stdio (long-lived session in the FastAPI lifespan), then switch to streamable HTTP. Connect the same server to Claude Code / Claude Desktop to see that one server works with any MCP client.
 6. **RAG + specialists:** chunk and embed `knowledge/` (local `all-MiniLM-L6-v2` + Chroma) → `search_care_guides` tool with cited sources; `identify_species` (Pl@ntNet, free API key), `get_weather` (Open-Meteo, no key). Feed Pl@ntNet candidates into the vision pipeline.
 7. **Multi-agent + guardrails:** router → specialist sub-agents (Diagnosis, Care Planner, Catalog Advisor) as agents-as-tools; confirmation step for write tools; rewrite one agent with the SDK Tool Runner + `async_mcp_tool` to compare it with our own loop.
