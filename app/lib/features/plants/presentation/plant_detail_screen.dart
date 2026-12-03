@@ -8,6 +8,7 @@ import '../../../core/time_format.dart';
 import '../../../core/widgets/adaptive_dialog.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../analysis/application/analysis_providers.dart';
 import '../../catalog/application/catalog_providers.dart';
 import '../../catalog/presentation/care_guide.dart';
 import '../application/garden_providers.dart';
@@ -70,9 +71,18 @@ class PlantDetailScreen extends ConsumerWidget {
           padding: const EdgeInsets.only(bottom: 96),
           children: [
             _Header(plant: plant),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: OutlinedButton.icon(
+                onPressed: () => context.push(Routes.cameraForPlant(plant.id)),
+                icon: const Icon(Icons.photo_camera_outlined),
+                label: const Text('Check its health with a photo'),
+              ),
+            ),
             _WateringCard(plant: plant),
             _Tasks(plant: plant),
             _History(plant: plant),
+            _PhotoChecks(plant: plant),
             if (plant.catalogId != null)
               _CareGuide(catalogId: plant.catalogId!),
             if (plant.notes != null) ...[
@@ -342,6 +352,40 @@ class _History extends ConsumerWidget {
                     ),
                 ],
         ),
+      ],
+    );
+  }
+}
+
+/// Earlier photo checks, so you can see the health score change over time.
+class _PhotoChecks extends ConsumerWidget {
+  const _PhotoChecks({required this.plant});
+
+  final Plant plant;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final checks = ref.watch(plantAnalysesProvider(plant.id)).value;
+    if (checks == null || checks.isEmpty) return const SizedBox.shrink();
+    final colors = Theme.of(context).colorScheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const SectionHeader('Photo checks'),
+        for (final check in checks)
+          ListTile(
+            leading: CircleAvatar(
+              backgroundColor: colors.surfaceContainerHighest,
+              child: Text(
+                check.healthScore?.toString() ?? '?',
+                style: TextStyle(color: check.healthStatus?.color(colors)),
+              ),
+            ),
+            title: Text(check.healthStatus?.label ?? 'Photo check'),
+            subtitle: Text(capitalize(relativeDay(check.createdAt))),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push(Routes.analysis(check.id)),
+          ),
       ],
     );
   }

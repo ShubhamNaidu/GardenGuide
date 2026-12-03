@@ -12,9 +12,21 @@ from sqlmodel import Session, SQLModel, create_engine
 from sqlmodel.pool import StaticPool
 
 import app.models  # noqa: F401  (registers tables)
+from app.config import get_settings
 from app.db import get_session
 from app.main import app
 from app.seed import seed_catalog
+
+
+@pytest.fixture(autouse=True)
+def isolated_settings(tmp_path, monkeypatch) -> None:
+    """Every test: photos go to a temporary folder, and no real API key is ever used.
+
+    A test that forgets the `fake_claude` fixture gets a 503 instead of a real (paid) API call.
+    """
+    settings = get_settings()
+    monkeypatch.setattr(settings, "upload_dir", str(tmp_path / "uploads"))
+    monkeypatch.setattr(settings, "anthropic_api_key", None)
 
 
 @pytest.fixture
@@ -59,3 +71,7 @@ def catalog_id(client: TestClient, slug: str) -> int:
     matches = [p for p in client.get("/catalog").json() if p["slug"] == slug]
     assert matches, f"{slug} is not in the catalog"
     return matches[0]["id"]
+
+
+# Makes the `fake_claude` fixture available to every test file.
+from tests.fake_claude import fake_claude  # noqa: E402, F401

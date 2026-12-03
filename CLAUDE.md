@@ -5,9 +5,10 @@ The main goal is **learning** how GenAI, agents and MCP work, so the app is buil
 The full approved plan is in [docs/PLAN.md](docs/PLAN.md); the phase checklist is in [README.md](README.md).
 
 ## Status
-- **Phases 0, 1 and 2 are done.** Phase 2 = My Plants CRUD, a 50-plant catalog seeded from `backend/seed/catalog.json` with filters, care tasks and care history, plus the Flutter screens (Home "Today", My Plants, plant page, add/edit form, Catalog + detail). Backend: 27 pytest tests. App: `flutter analyze` clean, 23 tests.
-- **Machine: a Mac (Apple Silicon) since Phase 2.** Verified on the iOS Simulator (iPhone 18 Pro, iOS 27), the Android emulator, and the user's iPhone (`flutter run -d <device> --dart-define=API_BASE_URL=http://<mac-lan-ip>:8000`, backend started with `--host 0.0.0.0`). The project lives in `~/ShubhamNaidu/Projects/Flutter` (moved out of iCloud-synced `~/Documents`). iOS bundle id is `com.ShubhamNaidu.gardenGuide`, signing team `U8897JA78Z`.
-- **Next: Phase 3** (camera + Claude vision analysis). The `Plant` table already has `health_score`, `health_status` and `photo_path` for it.
+- **Phases 0-3 are done.** Phase 2 = My Plants CRUD, a 50-plant catalog (`backend/seed/catalog.json`), care tasks and history. Phase 3 = photo check (image_picker → `POST /analysis` → Claude vision with structured output → result cards → save as plant + AI tasks) and the catalog's "Recommend for me" quiz. Backend: 42 pytest tests. App: `flutter analyze` clean, 28 tests.
+- **Machine: a Mac (Apple Silicon).** Verified on the iOS Simulator, the Android emulator and the user's iPhone (`flutter run -d <device> --dart-define=API_BASE_URL=http://<mac-lan-ip>:8000`, backend started with `--host 0.0.0.0`). The project lives in `~/ShubhamNaidu/Projects/Flutter` (moved out of iCloud-synced `~/Documents`). iOS bundle id `com.ShubhamNaidu.gardenGuide`, signing team `U8897JA78Z`.
+- **The real Claude call needs `ANTHROPIC_API_KEY` in `backend/.env`** (the user adds it). Without it, AI endpoints return 503 with setup instructions. Tests always use the fake client in `backend/tests/fake_claude.py` and strip any real key.
+- **Next: Phase 4** (Garden Buddy chat: hand-written agent loop, tools, SSE streaming).
 
 ## Decisions the user made (don't revisit without asking)
 - Backend: Python 3.12 + FastAPI + SQLModel/SQLite, managed with **uv**.
@@ -25,8 +26,9 @@ The full approved plan is in [docs/PLAN.md](docs/PLAN.md); the phase checklist i
 
 ## Layout
 ```
-backend/app/   main.py, config.py, db.py, models.py, care.py (care rules), schemas.py, seed.py,
-               auth/ (security, schemas, deps, routes), routers/ (me, catalog, plants, tasks)
+backend/app/   main.py, config.py, db.py, models.py, care.py (care rules), schemas.py, seed.py, images.py (photo normalize/store),
+               ai/ (client.py: client + errors, schemas.py: structured-output models, vision.py, recommend.py, prompts/*.md),
+               auth/ (security, schemas, deps, routes), routers/ (me, catalog, plants, tasks, analysis, recommend)
 backend/seed/  catalog.json (50 beginner plants)
 backend/tests/ pytest with an in-memory SQLite override (conftest.py)
 app/lib/       app/ (router with auth redirect, shell, routes, theme), core/ (config, network, storage, widgets, time_format),
@@ -44,7 +46,10 @@ docs/          PLAN.md, learning/
 - The dev backend runs at `http://127.0.0.1:8000`. Android phone: `adb reverse tcp:8000 tcp:8000`. Physical iPhone: `--dart-define=API_BASE_URL=http://<mac-lan-ip>:8000`.
 - **iCloud breaks iOS builds**: `~/Documents` is synced by iCloud Drive on this Mac, and codesign rejects files carrying iCloud's extended attributes ("resource fork, Finder information, or similar detritus not allowed"). Build from a folder iCloud doesn't sync (e.g. `~/Developer/...`).
 - SQLite drops time zones; columns use `UTCDateTime` (models.py) so the API always sends UTC with a `Z`. The app counts calendar days in local time (`core/time_format.dart`).
-- No migrations yet: after changing a table, delete `backend/data/garden.db` (dev only). Alembic comes later.
+- No migrations yet: after changing a table, delete `backend/data/garden.db` (dev only). Alembic comes later. Photos live in `backend/data/uploads/<user id>/` (gitignored with `data/`).
+- Claude calls use `client.beta.messages.parse(output_format=Model, output_config={"effort": ...}, betas=["server-side-fallback-2026-07-01"], fallbacks="default")` (anthropic SDK 2.x). Check `stop_reason` before trusting `parsed_output`. Opus 5.5 can't disable thinking; tune `effort` (default `medium`).
+- Structured-output schemas: no `ge`/`le`/`max_length` validators (the API ignores them and they'd turn small drifts into errors); put ranges in `Field(description=...)` and clamp in code.
+- Plugins with native code (image_picker, app_settings) need a full `flutter run`, not hot reload. On Android, image_picker requests the declared CAMERA permission itself.
 - Bottom sheets and full-screen forms must use the root navigator (`useRootNavigator: true` / `parentNavigatorKey: _rootNavigatorKey`), or the tab bar and camera button cover them.
 
 ## Setting up a new machine (macOS)

@@ -1,5 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'dart:convert';
+import 'dart:typed_data';
+
 import 'package:garden_guide/app/app.dart';
+import 'package:garden_guide/features/analysis/data/analysis_repository.dart';
+import 'package:garden_guide/features/analysis/domain/analysis.dart';
+import 'package:garden_guide/features/camera/photo_picker.dart';
+import 'package:garden_guide/features/catalog/domain/recommendation.dart';
 import 'package:garden_guide/features/auth/application/auth_controller.dart';
 import 'package:garden_guide/features/auth/domain/user.dart';
 import 'package:garden_guide/features/catalog/data/catalog_repository.dart';
@@ -18,7 +26,13 @@ import 'package:material_ui/material_ui.dart';
 const ana = User(id: 1, email: 'ana@example.com', name: 'Ana Silva');
 
 /// Builds the whole app with fake login and fake data.
-Widget testApp({User? user, FakeGarden? garden, FakeCatalog? catalog}) {
+Widget testApp({
+  User? user,
+  FakeGarden? garden,
+  FakeCatalog? catalog,
+  FakeAnalysis? analysis,
+  FakePhotoPicker? picker,
+}) {
   final fakeGarden = garden ?? FakeGarden();
   return ProviderScope(
     overrides: [
@@ -26,6 +40,10 @@ Widget testApp({User? user, FakeGarden? garden, FakeCatalog? catalog}) {
       catalogRepositoryProvider.overrideWithValue(catalog ?? FakeCatalog()),
       plantsRepositoryProvider.overrideWithValue(fakeGarden.plants),
       tasksRepositoryProvider.overrideWithValue(fakeGarden.tasks),
+      analysisRepositoryProvider.overrideWithValue(
+        analysis ?? FakeAnalysis(fakeGarden),
+      ),
+      photoPickerProvider.overrideWithValue(picker ?? FakePhotoPicker()),
     ],
     child: const GardenGuideApp(),
   );
@@ -107,6 +125,24 @@ class FakeCatalog implements CatalogRepository {
           (p) => filters.category == null || p.category == filters.category,
         )
         .toList();
+  }
+
+  final quizzes = <RecommendQuiz>[];
+
+  @override
+  Future<RecommendResult> recommend(RecommendQuiz quiz) async {
+    quizzes.add(quiz);
+    return RecommendResult(
+      picks: [
+        Recommendation(plant: plants[1], reason: 'Safe for your cat.'),
+        Recommendation(plant: plants[2], reason: 'Loves your sunny balcony.'),
+      ],
+      tip: 'Start with one or two plants.',
+      model: 'claude-opus-5-5',
+      inputTokens: 1200,
+      outputTokens: 300,
+      estimatedCostUsd: 0.011,
+    );
   }
 
   @override
@@ -205,6 +241,9 @@ Plant _plant({
   int? waterEveryDays,
   DateTime? lastWateredAt,
   String? notes,
+  int? healthScore,
+  String? healthStatus,
+  bool hasPhoto = false,
 }) => Plant(
   id: id,
   nickname: nickname,
@@ -219,6 +258,9 @@ Plant _plant({
       ? null
       : lastWateredAt?.add(Duration(days: waterEveryDays)) ?? createdAt,
   notes: notes,
+  healthScore: healthScore,
+  healthStatus: healthStatus,
+  hasPhoto: hasPhoto,
   createdAt: createdAt,
 );
 
@@ -325,4 +367,197 @@ class _FakeTasks implements TasksRepository {
   @override
   Future<void> delete(int id) async =>
       garden.taskList.removeWhere((t) => t.id == id);
+}
+
+// ---------------------------------------------------------------- photo checks
+
+/// A 1x1 PNG, so Image.memory has something real to decode.
+final tinyPng = base64Decode(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=',
+);
+
+/// The same JSON the backend sends for a typical answer: a stressed monstera.
+Map<String, dynamic> monsteraAnalysisJson({int id = 1, int? plantId}) => {
+  'id': id,
+  'plant_id': plantId,
+  'note': 'Leaves going yellow',
+  'saved': false,
+  'created_at': DateTime.now().toUtc().toIso8601String(),
+  'catalog_match': {'id': 1, 'common_name': 'Monstera'},
+  'model': 'claude-opus-5-5',
+  'input_tokens': 1800,
+  'output_tokens': 700,
+  'estimated_cost_usd': 0.0212,
+  'result': {
+    'is_plant': true,
+    'image_quality_ok': true,
+    'retake_tip': null,
+    'species': {
+      'common_name': 'Monstera',
+      'scientific_name': 'Monstera deliciosa',
+      'confidence': 0.92,
+    },
+    'alternatives': [],
+    'maturity_stage': 'juvenile',
+    'health': {
+      'score': 62,
+      'status': 'stressed',
+      'summary': 'Mostly healthy, but the lower leaves are yellowing.',
+    },
+    'issues': [
+      {
+        'name': 'Overwatering',
+        'visual_evidence': 'Yellow lower leaves',
+        'likelihood': 'high',
+        'severity': 'moderate',
+      },
+    ],
+    'actions': [
+      {
+        'title': 'Let the soil dry out',
+        'detail': 'Wait until the top 5 cm are dry.',
+        'category': 'check',
+        'priority': 'high',
+        'due_in_days': 0,
+      },
+      {
+        'title': 'Repot into a pot with drainage',
+        'detail': 'Use a chunky mix.',
+        'category': 'repot',
+        'priority': 'low',
+        'due_in_days': 14,
+      },
+    ],
+    'care_summary': {
+      'water': 'When the top 5 cm are dry',
+      'light': 'Bright, indirect',
+      'humidity': 'Medium',
+      'temperature': '18-30 °C',
+    },
+    'toxicity_note': 'Toxic to cats and dogs if chewed.',
+    'needs_expert': false,
+    'trend_note': null,
+  },
+};
+
+Map<String, dynamic> notAPlantJson({int id = 1}) {
+  final json = monsteraAnalysisJson(id: id);
+  json['catalog_match'] = null;
+  json['result'] = {
+    'is_plant': false,
+    'image_quality_ok': true,
+    'retake_tip': 'This looks like a cup of tea. Point the camera at a plant.',
+    'species': null,
+    'alternatives': [],
+    'maturity_stage': null,
+    'health': null,
+    'issues': [],
+    'actions': [],
+    'care_summary': null,
+    'toxicity_note': null,
+    'needs_expert': false,
+    'trend_note': null,
+  };
+  return json;
+}
+
+/// Pretends to be the backend's /analysis endpoints, saving into [garden].
+class FakeAnalysis implements AnalysisRepository {
+  FakeAnalysis(this.garden, {Map<String, dynamic>? reply})
+    : reply = reply ?? monsteraAnalysisJson();
+
+  final FakeGarden garden;
+  Map<String, dynamic> reply;
+  final requests = <({String photoPath, String? note, int? plantId})>[];
+  final _analyses = <int, PlantAnalysis>{};
+
+  @override
+  Future<PlantAnalysis> analyze({
+    required String photoPath,
+    String? note,
+    int? plantId,
+  }) async {
+    requests.add((photoPath: photoPath, note: note, plantId: plantId));
+    final analysis = PlantAnalysis.fromJson({...reply, 'plant_id': plantId});
+    return _analyses[analysis.id] = analysis;
+  }
+
+  @override
+  Future<PlantAnalysis> get(int id) async =>
+      _analyses[id] ?? PlantAnalysis.fromJson({...reply, 'id': id});
+
+  @override
+  Future<Uint8List> photo(int analysisId) async => tinyPng;
+
+  @override
+  Future<Uint8List> plantPhoto(int plantId) async => tinyPng;
+
+  @override
+  Future<(Plant, int)> save(
+    int analysisId, {
+    int? plantId,
+    String? nickname,
+    List<int> actionIndexes = const [],
+  }) async {
+    final analysis = await get(analysisId);
+    final result = analysis.result;
+    final Plant plant;
+    if (plantId != null) {
+      final index = garden.plantList.indexWhere((p) => p.id == plantId);
+      final old = garden.plantList[index];
+      plant = garden.plantList[index] = _plant(
+        id: old.id,
+        nickname: old.nickname,
+        species: old.species ?? result.species!.commonName,
+        waterEveryDays: old.waterEveryDays,
+        lastWateredAt: old.lastWateredAt,
+        createdAt: old.createdAt,
+        healthScore: result.health?.score,
+        healthStatus: result.health?.status.apiName,
+        hasPhoto: true,
+      );
+    } else {
+      plant = _plant(
+        id: garden._nextId++,
+        nickname: nickname ?? result.species!.commonName,
+        species: result.species!.commonName,
+        catalogId: analysis.catalogMatchId,
+        waterEveryDays: 7,
+        createdAt: DateTime.now(),
+        healthScore: result.health?.score,
+        healthStatus: result.health?.status.apiName,
+        hasPhoto: true,
+      );
+      garden.plantList.insert(0, plant);
+    }
+    for (final i in actionIndexes) {
+      final action = result.actions[i];
+      garden.addTask(
+        plant.id,
+        action.title,
+        category: action.category,
+        dueAt: DateTime.now().add(Duration(days: action.dueInDays)),
+      );
+    }
+    return (plant, actionIndexes.length);
+  }
+
+  @override
+  Future<List<AnalysisSummary>> forPlant(int plantId) async => const [];
+}
+
+/// Returns [path] instead of opening the real camera, or throws [error].
+class FakePhotoPicker implements PhotoPicker {
+  FakePhotoPicker({this.path, this.error});
+
+  String? path;
+  Object? error;
+  final sources = <ImageSource>[];
+
+  @override
+  Future<String?> pick(ImageSource source) async {
+    sources.add(source);
+    if (error != null) throw error!;
+    return path;
+  }
 }

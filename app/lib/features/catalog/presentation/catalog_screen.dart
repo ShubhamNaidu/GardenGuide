@@ -65,7 +65,14 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Catalog'),
-        actions: const [ProfileButton()],
+        actions: [
+          IconButton(
+            tooltip: 'Recommend for me',
+            icon: const Icon(Icons.auto_awesome),
+            onPressed: () => context.push(Routes.recommend),
+          ),
+          const ProfileButton(),
+        ],
       ),
       body: Column(
         children: [

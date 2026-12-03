@@ -41,6 +41,8 @@ dependencies:
   flutter_secure_storage: ^11.2.0
   shared_preferences: ^2.5.6
   cupertino_ui: ^1.1.7
+  image_picker: ^1.2.4
+  app_settings: ^9.1.0
 
 dev_dependencies:
   flutter_test:

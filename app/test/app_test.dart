@@ -71,7 +71,7 @@ void main() {
 
     await tester.tap(find.byTooltip('Take a plant photo'));
     await tester.pumpAndSettle();
-    expect(find.text('Camera coming soon'), findsOneWidget);
+    expect(find.text('Take a photo'), findsOneWidget);
   });
 
   testWidgets('logging out from the profile returns to login', (tester) async {

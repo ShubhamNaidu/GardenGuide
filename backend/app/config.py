@@ -23,6 +23,18 @@ class Settings(BaseSettings):
     # AI (used from Phase 3 on). The key only ever lives on the server.
     anthropic_api_key: str | None = None
     claude_model: str = "claude-opus-5-5"
+    # How hard Claude thinks: low | medium | high | xhigh | max. More effort = better answers,
+    # more tokens, slower. Photo analysis needs care; picking plants from a quiz doesn't.
+    analysis_effort: str = "medium"
+    recommend_effort: str = "low"
+    # Prices in US dollars per million tokens, used only to show an estimated cost per call.
+    # These are claude-opus-5-5's prices; update them if you change CLAUDE_MODEL.
+    claude_input_usd_per_mtok: float = 4.0
+    claude_output_usd_per_mtok: float = 20.0
+
+    # Plant photos
+    upload_dir: str = "./data/uploads"
+    max_upload_mb: int = 15
 
 
 @lru_cache

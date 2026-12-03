@@ -13,7 +13,7 @@ Coming in later phases: `mcp_server/`, `knowledge/`, `ml/`, `evals/`.
 
 ## Run it locally (macOS)
 
-**1. Backend** (first time: `cp backend/.env.example backend/.env` and set `JWT_SECRET`)
+**1. Backend** (first time: `cp backend/.env.example backend/.env`, then set `JWT_SECRET` and, for the AI features, `ANTHROPIC_API_KEY`)
 ```bash
 cd backend
 uv run fastapi dev app/main.py --host 127.0.0.1 --port 8000
@@ -39,7 +39,7 @@ iOS builds fail with "resource fork, Finder information, or similar detritus not
 - [x] 0 Machine setup
 - [x] 1 Skeleton + login (JWT), 5-tab shell
 - [x] 2 My Plants + Catalog (no AI yet): CRUD, catalog filters, tasks, care history
-- [ ] 3 Camera + Claude vision analysis (structured output)
+- [x] 3 Camera + Claude vision analysis (structured output), "Recommend for me" quiz
 - [ ] 4 Garden Buddy chat: hand-written agent loop, tools, streaming
 - [ ] 5 MCP server + backend as MCP client
 - [ ] 6 RAG + specialist APIs (Pl@ntNet, weather)

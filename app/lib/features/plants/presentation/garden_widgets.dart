@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/time_format.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../analysis/application/analysis_providers.dart';
 import '../application/garden_providers.dart';
 import '../domain/care_event.dart';
 import '../domain/care_task.dart';
@@ -11,23 +12,30 @@ import '../domain/plant.dart';
 
 /// Widgets shared by Home, My Plants and the plant page.
 
-class PlantAvatar extends StatelessWidget {
+/// The plant's latest photo, or an icon when it has none yet.
+class PlantAvatar extends ConsumerWidget {
   const PlantAvatar({super.key, required this.plant, this.radius = 22});
 
   final Plant plant;
   final double radius;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final colors = Theme.of(context).colorScheme;
+    final photo = plant.hasPhoto
+        ? ref.watch(plantPhotoProvider(plant.id)).value
+        : null;
     return CircleAvatar(
       radius: radius,
       backgroundColor: colors.secondaryContainer,
-      child: Icon(
-        plant.placement == Placement.outdoor ? Icons.park : Icons.eco,
-        size: radius,
-        color: colors.onSecondaryContainer,
-      ),
+      backgroundImage: photo == null ? null : MemoryImage(photo),
+      child: photo != null
+          ? null
+          : Icon(
+              plant.placement == Placement.outdoor ? Icons.park : Icons.eco,
+              size: radius,
+              color: colors.onSecondaryContainer,
+            ),
     );
   }
 }

@@ -6,9 +6,20 @@ Garden Buddy agent's tools ("log that I watered the basil") will call the very s
 
 from datetime import datetime, timedelta
 
-from sqlmodel import Session, select
+from sqlmodel import Session, col, func, select
 
-from app.models import CareEvent, CareEventKind, CareTask, Plant, TaskCategory, User, utcnow
+from app.images import delete_photo
+from app.models import (
+    CareEvent,
+    CareEventKind,
+    CareTask,
+    CatalogPlant,
+    Plant,
+    PlantAnalysis,
+    TaskCategory,
+    User,
+    utcnow,
+)
 
 # Finishing one of these tasks also writes the matching entry into the plant's history.
 TASK_TO_EVENT: dict[TaskCategory, CareEventKind] = {
@@ -63,12 +74,38 @@ def record_event(
     return event
 
 
+def find_catalog_match(session: Session, common_name: str, scientific_name: str) -> CatalogPlant | None:
+    """The catalog entry for an identified species, matched by scientific name, then common name.
+
+    Only the first two words of the scientific name count ("Monstera deliciosa 'Thai'" ->
+    "monstera deliciosa"), and case doesn't matter.
+    """
+    species = " ".join(scientific_name.lower().split()[:2])
+    if species:
+        match = session.exec(
+            select(CatalogPlant).where(func.lower(CatalogPlant.scientific_name).startswith(species))
+        ).first()
+        if match:
+            return match
+    return session.exec(
+        select(CatalogPlant).where(func.lower(CatalogPlant.common_name) == common_name.strip().lower())
+    ).first()
+
+
+def _delete_analyses(session: Session, analyses: list[PlantAnalysis]) -> None:
+    for analysis in analyses:
+        delete_photo(analysis.image_path)
+        session.delete(analysis)
+
+
 def delete_plant_with_history(session: Session, plant: Plant) -> None:
-    """Delete a plant and its tasks and history. Doesn't commit."""
+    """Delete a plant with its tasks, history, photo checks and photos. Doesn't commit."""
     for task in session.exec(select(CareTask).where(CareTask.plant_id == plant.id)).all():
         session.delete(task)
     for event in session.exec(select(CareEvent).where(CareEvent.plant_id == plant.id)).all():
         session.delete(event)
+    _delete_analyses(session, list(session.exec(select(PlantAnalysis).where(PlantAnalysis.plant_id == plant.id))))
+    delete_photo(plant.photo_path)
     # Send the child deletes first, so the plant is never deleted while rows still point to it
     # (SQLite doesn't check that by default, but Postgres in Phase 10 will).
     session.flush()
@@ -79,3 +116,8 @@ def delete_user_data(session: Session, user: User) -> None:
     """Delete everything a user owns, before deleting the account itself. Doesn't commit."""
     for plant in session.exec(select(Plant).where(Plant.user_id == user.id)).all():
         delete_plant_with_history(session, plant)
+    # Photo checks that were never saved to a plant.
+    _delete_analyses(
+        session,
+        list(session.exec(select(PlantAnalysis).where(PlantAnalysis.user_id == user.id, col(PlantAnalysis.plant_id).is_(None)))),
+    )

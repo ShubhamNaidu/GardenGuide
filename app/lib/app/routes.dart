@@ -16,6 +16,9 @@ abstract final class Routes {
 
   // Full-screen pages opened on top of the tabs
   static const camera = '/camera';
+  static String cameraForPlant(int plantId) => '/camera?plantId=$plantId';
+  static String analysis(int analysisId) => '/analysis/$analysisId';
+  static const recommend = '/recommend';
   static const profile = '/profile';
   static const addPlant = '/add-plant';
   static String addPlantFromCatalog(int catalogId) =>

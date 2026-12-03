@@ -10,6 +10,7 @@ from typing import Annotated
 
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints
 
+from app.ai.schemas import PlantAnalysisResult
 from app.care import next_water_at
 from app.models import (
     CareEventKind,
@@ -124,6 +125,8 @@ class PlantOut(BaseModel):
     # Computed, not stored: last watering + interval. The app compares it with "end of today".
     next_water_at: datetime | None
     notes: str | None
+    # The photo itself is fetched separately (GET /plants/{id}/photo), only when there is one.
+    has_photo: bool
     created_at: datetime
     updated_at: datetime
 
@@ -133,6 +136,7 @@ class PlantOut(BaseModel):
         return cls(
             **plant.model_dump(exclude={"user_id", "photo_path"}),
             next_water_at=next_water_at(plant),
+            has_photo=plant.photo_path is not None,
         )
 
 
@@ -192,3 +196,85 @@ class CareEventOut(BaseModel):
     note: str | None
     happened_at: datetime
     created_at: datetime
+
+
+# ---------------------------------------------------------------- photo analysis (Phase 3)
+
+
+class CatalogMatch(BaseModel):
+    """The catalog entry the identified species matches, if any (gives a care guide)."""
+
+    id: int
+    common_name: str
+
+
+class AnalysisOut(BaseModel):
+    id: int
+    plant_id: int | None
+    note: str | None
+    saved: bool
+    created_at: datetime
+    result: PlantAnalysisResult
+    catalog_match: CatalogMatch | None
+    # Shown in the app so you can see what each call costs.
+    model: str
+    input_tokens: int
+    output_tokens: int
+    estimated_cost_usd: float
+
+
+class AnalysisSummary(BaseModel):
+    """One line in a plant's list of photo checks."""
+
+    id: int
+    created_at: datetime
+    health_score: int | None
+    health_status: str | None
+    species: str | None
+
+
+class SaveAnalysisRequest(BaseModel):
+    """Turn an analysis into a plant (new or existing) plus care tasks."""
+
+    # Existing plant to update. Leave out to use the plant chosen before the analysis,
+    # or to create a new plant when there was none.
+    plant_id: int | None = None
+    nickname: Nickname | None = None  # for a new plant; defaults to the species name
+    placement: Placement | None = None  # for a new plant
+    # Which of the suggested actions become tasks (indexes into result.actions).
+    action_indexes: list[int] = Field(default_factory=list)
+
+
+class SaveAnalysisOut(BaseModel):
+    plant: PlantOut
+    tasks_created: int
+
+
+# ---------------------------------------------------------------- "Recommend for me" quiz
+
+
+class RecommendRequest(BaseModel):
+    """The quiz answers. Free-form strings, because they go straight into the prompt."""
+
+    place: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=60)]
+    light: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=60)]
+    time_per_week: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=60)]
+    has_pets: bool
+    wants: list[Annotated[str, StringConstraints(strip_whitespace=True, max_length=40)]] = Field(
+        default_factory=list, max_length=6
+    )
+    extra: Annotated[str, StringConstraints(strip_whitespace=True, max_length=300)] | None = None
+
+
+class RecommendedPlantOut(BaseModel):
+    plant: CatalogPlantOut
+    reason: str
+
+
+class RecommendOut(BaseModel):
+    picks: list[RecommendedPlantOut]
+    tip: str
+    model: str
+    input_tokens: int
+    output_tokens: int
+    estimated_cost_usd: float

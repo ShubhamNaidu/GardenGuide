@@ -12,9 +12,11 @@ from sqlmodel import Session
 
 from app.auth.routes import router as auth_router
 from app.db import create_db_and_tables, engine
+from app.routers.analysis import router as analysis_router
 from app.routers.catalog import router as catalog_router
 from app.routers.me import router as me_router
 from app.routers.plants import router as plants_router
+from app.routers.recommend import router as recommend_router
 from app.routers.tasks import router as tasks_router
 from app.seed import seed_catalog
 
@@ -27,12 +29,14 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     yield
 
 
-app = FastAPI(title="Garden Guide API", version="0.2.0", lifespan=lifespan)
+app = FastAPI(title="Garden Guide API", version="0.3.0", lifespan=lifespan)
 app.include_router(auth_router)
 app.include_router(me_router)
 app.include_router(catalog_router)
 app.include_router(plants_router)
 app.include_router(tasks_router)
+app.include_router(analysis_router)
+app.include_router(recommend_router)
 
 
 @app.get("/health", tags=["meta"])

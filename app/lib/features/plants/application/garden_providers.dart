@@ -53,6 +53,18 @@ class PlantsController extends AsyncNotifier<List<Plant>> {
     await reloadPlant(plantId);
   }
 
+  /// Puts a plant the server just created or changed into the list, e.g.
+  /// after a photo check was saved.
+  void upsert(Plant plant) {
+    if (!ref.mounted) return;
+    final exists = _current.any((p) => p.id == plant.id);
+    state = AsyncData(
+      exists
+          ? [for (final p in _current) p.id == plant.id ? plant : p]
+          : [plant, ..._current],
+    );
+  }
+
   Future<void> reloadPlant(int id) async {
     _replace(await _repository.get(id));
   }

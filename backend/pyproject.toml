@@ -4,10 +4,14 @@ version = "0.1.0"
 description = "Garden Guide API: auth, plants, AI plant analysis and the Garden Buddy agent"
 requires-python = ">=3.12"
 dependencies = [
+    "anthropic>=2.16.0",
     "fastapi[standard]>=0.165.0",
+    "pillow>=13.0.0",
+    "pillow-heif>=1.9.0",
     "pwdlib[argon2]>=0.4.2",
     "pydantic-settings>=2.16.3",
     "pyjwt>=2.15.1",
+    "python-multipart>=0.0.34",
     "sqlmodel>=0.0.50",
 ]
 

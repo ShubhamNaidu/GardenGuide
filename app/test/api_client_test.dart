@@ -55,7 +55,8 @@ class _FakeServer implements HttpClientAdapter {
     return _json(404, {'detail': 'Not Found'});
   }
 
-  ResponseBody _json(int status, Map<String, dynamic> body) => ResponseBody.fromString(
+  ResponseBody _json(int status, Map<String, dynamic> body) =>
+      ResponseBody.fromString(
         jsonEncode(body),
         status,
         headers: {
@@ -73,31 +74,34 @@ void main() {
   late int sessionExpiredCalls;
 
   Dio client() => createApiClient(
-        tokens: storage,
-        onSessionExpired: () => sessionExpiredCalls++,
-        baseUrl: 'http://test',
-        adapter: server,
-      );
+    tokens: storage,
+    onSessionExpired: () => sessionExpiredCalls++,
+    baseUrl: 'http://test',
+    adapter: server,
+  );
 
   setUp(() {
     server = _FakeServer();
     sessionExpiredCalls = 0;
   });
 
-  test('an expired access token is refreshed and the request retried', () async {
-    storage = _MemoryTokenStorage(
-      const AuthTokens(accessToken: 'stale', refreshToken: 'good-refresh'),
-    );
+  test(
+    'an expired access token is refreshed and the request retried',
+    () async {
+      storage = _MemoryTokenStorage(
+        const AuthTokens(accessToken: 'stale', refreshToken: 'good-refresh'),
+      );
 
-    final response = await client().get<Map<String, dynamic>>('/me');
+      final response = await client().get<Map<String, dynamic>>('/me');
 
-    expect(response.statusCode, 200);
-    expect(response.data!['email'], 'ana@example.com');
-    expect(storage.tokens!.accessToken, 'fresh');
-    expect(storage.tokens!.refreshToken, 'good-refresh-2');
-    expect(server.refreshCalls, 1);
-    expect(sessionExpiredCalls, 0);
-  });
+      expect(response.statusCode, 200);
+      expect(response.data!['email'], 'ana@example.com');
+      expect(storage.tokens!.accessToken, 'fresh');
+      expect(storage.tokens!.refreshToken, 'good-refresh-2');
+      expect(server.refreshCalls, 1);
+      expect(sessionExpiredCalls, 0);
+    },
+  );
 
   test('a rejected refresh token logs the user out', () async {
     storage = _MemoryTokenStorage(
@@ -106,7 +110,13 @@ void main() {
 
     await expectLater(
       client().get<void>('/me'),
-      throwsA(isA<DioException>().having((e) => e.response?.statusCode, 'status', 401)),
+      throwsA(
+        isA<DioException>().having(
+          (e) => e.response?.statusCode,
+          'status',
+          401,
+        ),
+      ),
     );
     expect(storage.tokens, isNull);
     expect(sessionExpiredCalls, 1);

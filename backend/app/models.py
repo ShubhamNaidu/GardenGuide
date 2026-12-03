@@ -204,6 +204,29 @@ class CareTask(SQLModel, table=True):
     created_at: datetime = Field(default_factory=utcnow, sa_type=UTCDateTime)
 
 
+class PlantAnalysis(SQLModel, table=True):
+    """One photo check: the photo, the user's note, and what Claude said about it.
+
+    `result_json` holds the whole structured answer (see ai/schemas.py). Keeping every
+    analysis lets the next one compare ("better than 5 days ago") and, in Phase 9, lets us
+    measure how accurate the AI is.
+    """
+
+    id: int | None = Field(default=None, primary_key=True)
+    user_id: int = Field(foreign_key="user.id", index=True)
+    # The plant it's about: chosen before the analysis, or set when it's saved as a new plant.
+    plant_id: int | None = Field(default=None, foreign_key="plant.id", index=True)
+    image_path: str = Field(max_length=255)  # relative to the upload folder
+    note: str | None = Field(default=None, max_length=500)
+    result_json: dict = Field(default_factory=dict, sa_type=JSON)
+    # Cost bookkeeping: which model answered and how many tokens it used.
+    model: str = Field(max_length=60)
+    input_tokens: int = 0
+    output_tokens: int = 0
+    saved_at: datetime | None = Field(default=None, sa_type=UTCDateTime)  # None = not saved yet
+    created_at: datetime = Field(default_factory=utcnow, sa_type=UTCDateTime)
+
+
 class CareEventKind(StrEnum):
     watered = "watered"
     fertilized = "fertilized"

@@ -46,6 +46,7 @@ class Plant {
     this.lastWateredAt,
     this.nextWaterAt,
     this.notes,
+    this.hasPhoto = false,
   });
 
   factory Plant.fromJson(Map<String, dynamic> json) => Plant(
@@ -64,6 +65,7 @@ class Plant {
     lastWateredAt: _date(json['last_watered_at']),
     nextWaterAt: _date(json['next_water_at']),
     notes: json['notes'] as String?,
+    hasPhoto: json['has_photo'] as bool? ?? false,
     createdAt: DateTime.parse(json['created_at'] as String),
   );
 
@@ -81,6 +83,9 @@ class Plant {
   /// Worked out by the server: last watering + `waterEveryDays`.
   final DateTime? nextWaterAt;
   final String? notes;
+
+  /// True once a photo check was saved to this plant (GET /plants/{id}/photo).
+  final bool hasPhoto;
   final DateTime createdAt;
 
   /// Calendar days until the next watering: 0 = today, negative = late,

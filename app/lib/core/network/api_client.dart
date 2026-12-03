@@ -139,6 +139,10 @@ class AuthInterceptor extends QueuedInterceptor {
     try {
       request.headers['Authorization'] = 'Bearer $accessToken';
       request.extra[_retried] = true;
+      // An upload's FormData can only be sent once, so retry with a fresh copy.
+      if (request.data is FormData) {
+        request.data = (request.data as FormData).clone();
+      }
       handler.resolve(await plainDio.fetch<dynamic>(request));
     } on DioException catch (retryError) {
       handler.next(retryError);

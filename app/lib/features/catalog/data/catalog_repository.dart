@@ -5,6 +5,7 @@ import '../../../core/network/api_client.dart';
 import '../../../core/network/api_exception.dart';
 import '../../plants/domain/plant.dart';
 import '../domain/catalog_plant.dart';
+import '../domain/recommendation.dart';
 
 /// What the user picked on the catalog screen. Every field maps to one query
 /// parameter of GET /catalog. A `false` switch means "don't filter on this".
@@ -118,6 +119,16 @@ class CatalogRepository {
   Future<CatalogPlant> get(int id) => guardApi(() async {
     final response = await _dio.get<Map<String, dynamic>>('/catalog/$id');
     return CatalogPlant.fromJson(response.data!);
+  });
+
+  /// Asks the AI to pick catalog plants that suit the quiz answers.
+  Future<RecommendResult> recommend(RecommendQuiz quiz) => guardApi(() async {
+    final response = await _dio.post<Map<String, dynamic>>(
+      '/catalog/recommend',
+      data: quiz.toJson(),
+      options: Options(receiveTimeout: const Duration(minutes: 2)),
+    );
+    return RecommendResult.fromJson(response.data!);
   });
 }
 
