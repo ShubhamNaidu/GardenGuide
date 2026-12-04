@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The icon for Android 12's start-up screen. Android shows it in a 288 dp square
+     and crops it to a circle in the middle. The insets shrink the 168 dp leaf picture to
+     the same size it has everywhere else: 168 / 288 of the square, with 60 dp
+     (20.833%) of space on each side. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/splash_mark"
+    android:inset="20.833%" />

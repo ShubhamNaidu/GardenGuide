@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The green behind the leaf while the app starts: the app's leaf green.
+         The same green is used in dark mode, to match iOS (whose launch screen
+         uses one fixed colour) and the Flutter splash. -->
+    <color name="splash_background">#2E7D32</color>
+</resources>
