@@ -28,8 +28,10 @@ import 'package:material_ui/material_ui.dart';
 const ana = User(id: 1, email: 'ana@example.com', name: 'Ana Silva');
 
 /// Builds the whole app with fake login and fake data.
+/// Pass [auth] to replace the fake sign-in check (for example, one that fails).
 Widget testApp({
   User? user,
+  AuthController Function()? auth,
   FakeGarden? garden,
   FakeCatalog? catalog,
   FakeAnalysis? analysis,
@@ -39,7 +41,9 @@ Widget testApp({
   final fakeGarden = garden ?? FakeGarden();
   return ProviderScope(
     overrides: [
-      authControllerProvider.overrideWith(() => FakeAuthController(user)),
+      authControllerProvider.overrideWith(
+        auth ?? () => FakeAuthController(user),
+      ),
       catalogRepositoryProvider.overrideWithValue(catalog ?? FakeCatalog()),
       plantsRepositoryProvider.overrideWithValue(fakeGarden.plants),
       tasksRepositoryProvider.overrideWithValue(fakeGarden.tasks),

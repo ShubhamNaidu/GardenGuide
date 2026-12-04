@@ -66,6 +66,11 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
+  # The splash screen's leaf picture. Flutter finds the 2.0x and 3.0x
+  # versions in the subfolders by itself.
+  assets:
+    - assets/splash/
+
   # To add assets to your application, add an assets section, like this:
   # assets:
   #   - images/a_dot_burr.jpeg
